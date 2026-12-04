@@ -1,0 +1,3179 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LexiBook PDF — Học Từ Vựng Tiếng Anh Từ Sách PDF</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 9h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H8zM24 9h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+            },
+            boxShadow: {
+              soft: '0 4px 24px -4px rgba(15, 23, 42, 0.08)',
+              card: '0 10px 35px -10px rgba(15, 23, 42, 0.14)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body,
+      #root {
+        height: 100%;
+      }
+      .perspective-1200 {
+        perspective: 1200px;
+      }
+      .preserve-3d {
+        transform-style: preserve-3d;
+      }
+      .backface-hidden {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .rotate-y-180 {
+        transform: rotateY(180deg);
+      }
+      .flashcard-transition {
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(148, 163, 184, 0.45);
+        border-radius: 9999px;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(100, 116, 139, 0.5);
+      }
+      @keyframes audioWave {
+        0%,
+        100% {
+          transform: scaleY(0.35);
+          opacity: 0.65;
+        }
+        50% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+      }
+      .animate-wave-1 {
+        animation: audioWave 0.75s ease-in-out infinite;
+      }
+      .animate-wave-2 {
+        animation: audioWave 0.75s ease-in-out 0.15s infinite;
+      }
+      .animate-wave-3 {
+        animation: audioWave 0.75s ease-in-out 0.3s infinite;
+      }
+      .practice-fullscreen-root:fullscreen {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+    <div id="root">
+      <div class="min-h-screen flex items-center justify-center p-6 text-center">
+        <div class="space-y-2">
+          <div class="text-base font-bold text-indigo-600">Đang khởi động LexiBook PDF...</div>
+          <p class="text-xs text-slate-500">
+            Nếu trang không hiển thị sau vài giây, vui lòng kiểm tra kết nối Internet để tải thư viện React/Tailwind CDN hoặc chạy bằng Node.js (<code class="font-mono">npm run dev</code>).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    </script>
+
+    <script type="text/babel" data-presets="react">
+      const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+      /* =========================================================
+       * 1. LIGHTWEIGHT INLINE SVG ICONS (No CDN UMD fragility)
+       * ========================================================= */
+      function SvgIcon({ name, className = 'h-4 w-4', filled = false }) {
+        const paths = {
+          BookOpen: (
+            <>
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </>
+          ),
+          Layers: (
+            <>
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </>
+          ),
+          Keyboard: (
+            <>
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+            </>
+          ),
+          Headphones: (
+            <>
+              <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+            </>
+          ),
+          FileUp: (
+            <>
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M12 12v6" />
+              <path d="m15 15-3-3-3 3" />
+            </>
+          ),
+          Upload: (
+            <>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" x2="12" y1="3" y2="15" />
+            </>
+          ),
+          Download: (
+            <>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </>
+          ),
+          Plus: (
+            <>
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </>
+          ),
+          Trash2: (
+            <>
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </>
+          ),
+          Check: <polyline points="20 6 9 17 4 12" />,
+          X: (
+            <>
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </>
+          ),
+          ChevronLeft: <path d="m15 18-6-6 6-6" />,
+          ChevronRight: <path d="m9 18 6-6-6-6" />,
+          ChevronDown: <path d="m6 9 6 6 6-6" />,
+          ChevronUp: <path d="m18 15-6-6-6 6" />,
+          RotateCw: (
+            <>
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </>
+          ),
+          Shuffle: (
+            <>
+              <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" />
+              <path d="m18 2 4 4-4 4" />
+              <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" />
+              <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" />
+              <path d="m18 14 4 4-4 4" />
+            </>
+          ),
+          Volume2: (
+            <>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </>
+          ),
+          VolumeX: (
+            <>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" x2="16" y1="9" y2="15" />
+              <line x1="16" x2="22" y1="9" y2="15" />
+            </>
+          ),
+          Maximize2: (
+            <>
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" x2="14" y1="3" y2="10" />
+              <line x1="3" x2="10" y1="21" y2="14" />
+            </>
+          ),
+          Minimize2: (
+            <>
+              <polyline points="4 14 10 14 10 20" />
+              <polyline points="20 10 14 10 14 4" />
+              <line x1="14" x2="21" y1="10" y2="3" />
+              <line x1="3" x2="10" y1="21" y2="14" />
+            </>
+          ),
+          Sun: (
+            <>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </>
+          ),
+          Moon: <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />,
+          Filter: <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />,
+          Sparkles: (
+            <>
+              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+            </>
+          ),
+          AlertTriangle: (
+            <>
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </>
+          ),
+          AlertCircle: (
+            <>
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" x2="12" y1="8" y2="12" />
+              <line x1="12" x2="12.01" y1="16" y2="16" />
+            </>
+          ),
+          CheckCircle2: (
+            <>
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" />
+            </>
+          ),
+          XCircle: (
+            <>
+              <circle cx="12" cy="12" r="10" />
+              <path d="m15 9-6 6" />
+              <path d="m9 9 6 6" />
+            </>
+          ),
+          Eye: (
+            <>
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </>
+          ),
+          EyeOff: (
+            <>
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+              <line x1="2" x2="22" y1="2" y2="22" />
+            </>
+          ),
+          Save: (
+            <>
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </>
+          ),
+          ArrowLeft: (
+            <>
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </>
+          ),
+          ArrowRight: (
+            <>
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </>
+          ),
+          ArrowLeftRight: (
+            <>
+              <path d="M8 3 4 7l4 4" />
+              <path d="M4 7h16" />
+              <path d="m16 21 4-4-4-4" />
+              <path d="M20 17H4" />
+            </>
+          ),
+          Key: (
+            <>
+              <circle cx="7.5" cy="15.5" r="5.5" />
+              <path d="m21 2-9.6 9.6" />
+              <path d="m15.5 7.5 3 3L22 7l-3-3" />
+            </>
+          ),
+          Menu: (
+            <>
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </>
+          ),
+          Star: (
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          ),
+          Lightbulb: (
+            <>
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+            </>
+          ),
+          FileText: (
+            <>
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+              <path d="M10 9H8M16 13H8M16 17H8" />
+            </>
+          ),
+          SkipForward: (
+            <>
+              <polygon points="5 4 15 12 5 20 5 4" />
+              <line x1="19" x2="19" y1="5" y2="19" />
+            </>
+          ),
+          GitBranch: (
+            <>
+              <line x1="6" x2="6" y1="3" y2="15" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <path d="M18 9a9 9 0 0 1-9 9" />
+            </>
+          ),
+          Link2: (
+            <>
+              <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+              <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+              <line x1="8" x2="16" y1="12" y2="12" />
+            </>
+          ),
+          BookMarked: (
+            <>
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              <polyline points="10 2 10 10 13 7 16 10 16 2" />
+            </>
+          ),
+          Loader2: <path d="M21 12a9 9 0 1 1-6.219-8.56" />,
+        };
+
+        return (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill={filled ? 'currentColor' : 'none'}
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={className}
+            aria-hidden="true"
+          >
+            {paths[name] || null}
+          </svg>
+        );
+      }
+
+      /* =========================================================
+       * 2. SAMPLE ACADEMIC VOCABULARY DATA
+       * ========================================================= */
+      const SAMPLE_DECK_META = {
+        id: 'deck-sample-academic',
+        name: 'Từ vựng Học thuật & TOEIC/IELTS Mẫu',
+        description: 'Bộ 10 từ vựng học thuật chuẩn kèm đầy đủ der., collocations và ví dụ sách để trải nghiệm ngay.',
+        source: 'Sample Academic Pack',
+      };
+
+      const sampleVocab = [
+        {
+          id: 'vocab-001',
+          word: 'prohibit',
+          phonetic: '/prəˈhɪb.ɪt/',
+          partOfSpeech: 'v.',
+          meaning: 'cấm, ngăn cấm (theo luật hoặc quy định)',
+          acceptedViMeanings: ['cấm', 'ngăn cấm', 'cấm đoán', 'không cho phép'],
+          derivatives: [
+            { word: 'prohibition', partOfSpeech: 'n.', meaning: 'sự ngăn cấm, lệnh cấm' },
+            { word: 'prohibitive', partOfSpeech: 'adj.', meaning: 'mang tính cấm đoán; (giá cả) quá đắt đỏ' },
+            { word: 'prohibitively', partOfSpeech: 'adv.', meaning: 'một cách quá đắt đỏ, đến mức không thể mua được' },
+          ],
+          collocations: [
+            { phrase: 'prohibit sb from doing sth', meaning: 'cấm ai đó làm việc gì' },
+            { phrase: 'strictly prohibit', meaning: 'nghiêm cấm' },
+            { phrase: 'prohibit smoking / parking', meaning: 'cấm hút thuốc / cấm đỗ xe' },
+          ],
+          examples: [
+            {
+              en: 'The law strictly prohibits smoking in public buildings.',
+              vi: 'Luật pháp nghiêm cấm hút thuốc trong các tòa nhà công cộng.',
+              source: 'Trang 42 - Unit 3',
+            },
+            {
+              en: 'High prices prohibit many families from buying a house.',
+              vi: 'Giá cả cao ngăn cản nhiều gia đình mua nhà.',
+              source: 'Trang 42 - Unit 3',
+            },
+          ],
+          synonyms: ['forbid', 'ban', 'bar'],
+          antonyms: ['allow', 'permit', 'authorize'],
+          note: 'Cấu trúc: prohibit + O + from + V-ing (khác với forbid có thể dùng forbid O to V).',
+          frequency: 3,
+          status: 'learning',
+        },
+        {
+          id: 'vocab-002',
+          word: 'comply',
+          phonetic: '/kəmˈplaɪ/',
+          partOfSpeech: 'v.',
+          meaning: 'tuân thủ, tuân theo (quy định, luật lệ)',
+          acceptedViMeanings: ['tuân thủ', 'tuân theo', 'chấp hành', 'làm theo'],
+          derivatives: [
+            { word: 'compliance', partOfSpeech: 'n.', meaning: 'sự tuân thủ, sự phục tùng' },
+            { word: 'compliant', partOfSpeech: 'adj.', meaning: 'tuân thủ, dễ bảo, hợp chuẩn' },
+          ],
+          collocations: [
+            { phrase: 'comply with regulations / rules', meaning: 'tuân thủ các quy định / quy tắc' },
+            { phrase: 'in compliance with', meaning: 'tuân theo, phù hợp với' },
+          ],
+          examples: [
+            {
+              en: 'All staff members must comply with the new safety regulations.',
+              vi: 'Tất cả nhân viên phải tuân thủ các quy định an toàn mới.',
+              source: 'Trang 44 - Unit 3',
+            },
+          ],
+          synonyms: ['obey', 'observe', 'adhere to'],
+          antonyms: ['violate', 'disobey', 'defy'],
+          note: 'comply là nội động từ nên luôn đi kèm giới từ with.',
+          frequency: 3,
+          status: 'unlearned',
+        },
+        {
+          id: 'vocab-003',
+          word: 'authorize',
+          phonetic: '/ˈɔː.θə.raɪz/',
+          partOfSpeech: 'v.',
+          meaning: 'ủy quyền, cấp phép, cho phép chính thức',
+          acceptedViMeanings: ['ủy quyền', 'cho phép', 'cấp phép', 'phê duyệt'],
+          derivatives: [
+            { word: 'authorization', partOfSpeech: 'n.', meaning: 'sự ủy quyền, giấy phép' },
+            { word: 'authorized', partOfSpeech: 'adj.', meaning: 'được ủy quyền, hợp lệ' },
+            { word: 'authority', partOfSpeech: 'n.', meaning: 'thẩm quyền, nhà chức trách' },
+          ],
+          collocations: [
+            { phrase: 'authorized personnel only', meaning: 'chỉ nhân viên được ủy quyền' },
+            { phrase: 'authorize payment / a transaction', meaning: 'phê duyệt thanh toán / giao dịch' },
+          ],
+          examples: [
+            {
+              en: 'Allocations of research funds must be authorized by senior management.',
+              vi: 'Việc phân bổ kinh phí nghiên cứu phải được ban quản lý cấp cao phê duyệt.',
+              source: 'Trang 48 - Unit 3',
+            },
+          ],
+          synonyms: ['empower', 'sanction', 'approve'],
+          antonyms: ['prohibit', 'forbid', 'revoke'],
+          note: 'Hay gặp cặp trái nghĩa authorized (được phép) và unauthorized (trái phép).',
+          frequency: 2,
+          status: 'unlearned',
+        },
+        {
+          id: 'vocab-004',
+          word: 'implement',
+          phonetic: '/ˈɪm.plɪ.ment/',
+          partOfSpeech: 'v.',
+          meaning: 'triển khai, thực hiện, thi hành (kế hoạch, chính sách)',
+          acceptedViMeanings: ['triển khai', 'thực hiện', 'thi hành', 'áp dụng'],
+          derivatives: [{ word: 'implementation', partOfSpeech: 'n.', meaning: 'sự triển khai, sự thực thi' }],
+          collocations: [
+            { phrase: 'implement a policy / strategy', meaning: 'triển khai một chính sách / chiến lược' },
+            { phrase: 'fully implement', meaning: 'thực hiện đầy đủ, toàn diện' },
+          ],
+          examples: [
+            {
+              en: 'The company plans to implement a flexible working schedule next quarter.',
+              vi: 'Công ty dự kiến triển khai lịch làm việc linh hoạt vào quý tới.',
+              source: 'Trang 56 - Unit 4',
+            },
+          ],
+          synonyms: ['execute', 'enforce', 'carry out'],
+          antonyms: ['abandon', 'cancel', 'suspend'],
+          note: 'Khi là danh từ (/ˈɪm.plɪ.mənt/), implement có nghĩa là công cụ, dụng cụ.',
+          frequency: 3,
+          status: 'learning',
+        },
+        {
+          id: 'vocab-005',
+          word: 'allocate',
+          phonetic: '/ˈæl.ə.keɪt/',
+          partOfSpeech: 'v.',
+          meaning: 'phân bổ, chỉ định (nguồn lực, ngân sách, thời gian)',
+          acceptedViMeanings: ['phân bổ', 'cấp phát', 'chỉ định', 'chia phần'],
+          derivatives: [{ word: 'allocation', partOfSpeech: 'n.', meaning: 'sự phân bổ, khoản được cấp' }],
+          collocations: [
+            { phrase: 'allocate funds / resources to sth', meaning: 'phân bổ kinh phí / nguồn lực cho việc gì' },
+            { phrase: 'budget allocation', meaning: 'phân bổ ngân sách' },
+          ],
+          examples: [
+            {
+              en: 'The committee allocated $50,000 to upgrade the laboratory equipment.',
+              vi: 'Ủy ban đã phân bổ 50.000 đô la để nâng cấp thiết bị phòng thí nghiệm.',
+              source: 'Trang 63 - Unit 5',
+            },
+          ],
+          synonyms: ['distribute', 'allot', 'assign'],
+          antonyms: ['withhold', 'hoard'],
+          note: 'Thường đi với giới từ to hoặc for: allocate A to/for B.',
+          frequency: 2,
+          status: 'unlearned',
+        },
+        {
+          id: 'vocab-006',
+          word: 'feasible',
+          phonetic: '/ˈfiː.zə.bəl/',
+          partOfSpeech: 'adj.',
+          meaning: 'khả thi, có thể thực hiện được',
+          acceptedViMeanings: ['khả thi', 'có thể thực hiện được', 'hợp lý'],
+          derivatives: [
+            { word: 'feasibility', partOfSpeech: 'n.', meaning: 'tính khả thi' },
+            { word: 'feasibly', partOfSpeech: 'adv.', meaning: 'một cách khả thi' },
+          ],
+          collocations: [
+            { phrase: 'economically feasible', meaning: 'khả thi về mặt kinh tế' },
+            { phrase: 'feasibility study', meaning: 'nghiên cứu tính khả thi' },
+          ],
+          examples: [
+            {
+              en: 'Engineers confirmed that building a solar plant on the coast is technically feasible.',
+              vi: 'Các kỹ sư xác nhận việc xây dựng nhà máy điện mặt trời ven biển là khả thi về mặt kỹ thuật.',
+              source: 'Trang 71 - Unit 6',
+            },
+          ],
+          synonyms: ['viable', 'practical', 'workable'],
+          antonyms: ['infeasible', 'impractical', 'unworkable'],
+          note: 'Rất thường gặp trong cụm feasibility study (báo cáo nghiên cứu khả thi).',
+          frequency: 2,
+          status: 'unlearned',
+        },
+        {
+          id: 'vocab-007',
+          word: 'mitigate',
+          phonetic: '/ˈmɪt.ɪ.ɡeɪt/',
+          partOfSpeech: 'v.',
+          meaning: 'làm dịu bớt, giảm nhẹ (rủi ro, tác hại)',
+          acceptedViMeanings: ['giảm nhẹ', 'làm dịu', 'giảm thiểu', 'xoa dịu'],
+          derivatives: [
+            { word: 'mitigation', partOfSpeech: 'n.', meaning: 'sự giảm nhẹ, sự làm dịu' },
+            { word: 'mitigating', partOfSpeech: 'adj.', meaning: 'có tính giảm nhẹ (tình tiết)' },
+          ],
+          collocations: [
+            { phrase: 'mitigate risks / impacts', meaning: 'giảm thiểu rủi ro / tác động' },
+            { phrase: 'mitigating circumstances', meaning: 'tình tiết giảm nhẹ' },
+          ],
+          examples: [
+            {
+              en: 'Diversifying suppliers helps mitigate the risk of supply chain disruptions.',
+              vi: 'Đa dạng hóa nhà cung cấp giúp giảm thiểu rủi ro gián đoạn chuỗi cung ứng.',
+              source: 'Trang 85 - Unit 7',
+            },
+          ],
+          synonyms: ['alleviate', 'lessen', 'reduce'],
+          antonyms: ['aggravate', 'intensify', 'worsen'],
+          note: 'Thường đi với tân ngữ tiêu cực như risk, damage, impact, effects.',
+          frequency: 2,
+          status: 'unlearned',
+        },
+        {
+          id: 'vocab-008',
+          word: 'scrutinize',
+          phonetic: '/ˈskruː.tɪ.naɪz/',
+          partOfSpeech: 'v.',
+          meaning: 'xem xét kỹ lưỡng, kiểm tra cẩn thận',
+          acceptedViMeanings: ['xem xét kỹ lưỡng', 'kiểm tra kỹ', 'soi xét', 'thẩm tra'],
+          derivatives: [{ word: 'scrutiny', partOfSpeech: 'n.', meaning: 'sự xem xét kỹ lưỡng, sự giám sát chặt chẽ' }],
+          collocations: [
+            { phrase: 'under close scrutiny', meaning: 'dưới sự giám sát chặt chẽ' },
+            { phrase: 'scrutinize financial records', meaning: 'kiểm tra kỹ hồ sơ tài chính' },
+          ],
+          examples: [
+            {
+              en: 'Auditors will scrutinize every expense report submitted this year.',
+              vi: 'Kiểm toán viên sẽ kiểm tra kỹ lưỡng mọi báo cáo chi phí nộp trong năm nay.',
+              source: 'Trang 98 - Unit 8',
+            },
+          ],
+          synonyms: ['examine', 'inspect', 'audit'],
+          antonyms: ['overlook', 'skim', 'neglect'],
+          note: 'Danh từ scrutiny không đếm được, hay đi trong cụm under public/close scrutiny.',
+          frequency: 2,
+          status: 'unlearned',
+        },
+        {
+          id: 'vocab-009',
+          word: 'reimburse',
+          phonetic: '/ˌriː.ɪmˈbɜːrs/',
+          partOfSpeech: 'v.',
+          meaning: 'hoàn trả lại tiền, bồi hoàn chi phí',
+          acceptedViMeanings: ['hoàn trả', 'bồi hoàn', 'hoàn tiền', 'trả lại tiền'],
+          derivatives: [{ word: 'reimbursement', partOfSpeech: 'n.', meaning: 'sự hoàn trả, khoản tiền bồi hoàn' }],
+          collocations: [
+            { phrase: 'reimburse sb for sth', meaning: 'hoàn tiền cho ai về khoản gì' },
+            { phrase: 'travel expense reimbursement', meaning: 'hoàn trả chi phí công tác' },
+          ],
+          examples: [
+            {
+              en: 'The company will reimburse employees for all approved travel expenses.',
+              vi: 'Công ty sẽ hoàn trả cho nhân viên mọi chi phí đi lại đã được phê duyệt.',
+              source: 'Trang 112 - Unit 9',
+            },
+          ],
+          synonyms: ['refund', 'compensate', 'repay'],
+          antonyms: ['charge', 'deduct'],
+          note: 'Cấu trúc chuẩn: reimburse + người + for + chi phí.',
+          frequency: 3,
+          status: 'unlearned',
+        },
+        {
+          id: 'vocab-010',
+          word: 'subsidize',
+          phonetic: '/ˈsʌb.sɪ.daɪz/',
+          partOfSpeech: 'v.',
+          meaning: 'trợ cấp, trợ giá, tài trợ một phần',
+          acceptedViMeanings: ['trợ cấp', 'trợ giá', 'tài trợ', 'bao cấp'],
+          derivatives: [
+            { word: 'subsidy', partOfSpeech: 'n.', meaning: 'tiền trợ cấp, khoản trợ giá' },
+            { word: 'subsidiary', partOfSpeech: 'n.', meaning: 'công ty con; (adj.) phụ trợ' },
+          ],
+          collocations: [
+            { phrase: 'government-subsidized housing', meaning: 'nhà ở được chính phủ trợ giá' },
+            { phrase: 'subsidize public transport', meaning: 'trợ giá giao thông công cộng' },
+          ],
+          examples: [
+            {
+              en: 'The city council voted to subsidize public transit passes for students.',
+              vi: 'Hội đồng thành phố đã bỏ phiếu trợ giá vé phương tiện công cộng cho sinh viên.',
+              source: 'Trang 120 - Unit 10',
+            },
+          ],
+          synonyms: ['fund', 'sponsor', 'underwrite'],
+          antonyms: ['tax', 'defund'],
+          note: 'Phân biệt subsidy (tiền trợ cấp) và subsidiary (công ty con).',
+          frequency: 2,
+          status: 'mastered',
+        },
+      ];
+
+      /* =========================================================
+       * 3. TEXT MATCHER UTILITIES
+       * ========================================================= */
+      function normalizeWhitespace(text = '') {
+        return String(text)
+          .normalize('NFC')
+          .replace(/\u2019|\u2018/g, "'")
+          .replace(/\u201c|\u201d/g, '"')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+      function stripParentheses(text = '') {
+        return normalizeWhitespace(String(text).replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' '));
+      }
+      function stripTrailingPunctuation(text = '') {
+        return normalizeWhitespace(String(text).replace(/^[.,;:!?\-–—]+|[.,;:!?\-–—]+$/g, ''));
+      }
+      function stripLatinDiacritics(text = '') {
+        return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+      }
+      function normalizeForComparison(text = '') {
+        return stripTrailingPunctuation(normalizeWhitespace(text).toLowerCase());
+      }
+      function buildViCandidates(wordItem) {
+        const rawSet = new Set();
+        const add = (val) => {
+          const cleaned = stripTrailingPunctuation(normalizeWhitespace(val));
+          if (cleaned) rawSet.add(cleaned);
+          const noParen = stripTrailingPunctuation(stripParentheses(cleaned));
+          if (noParen) rawSet.add(noParen);
+        };
+        if (Array.isArray(wordItem?.acceptedViMeanings)) {
+          wordItem.acceptedViMeanings.forEach((item) => add(item));
+        }
+        if (wordItem?.meaning) {
+          add(wordItem.meaning);
+          String(wordItem.meaning).split(/[;,/]+/).forEach((p) => add(p));
+        }
+        return Array.from(rawSet);
+      }
+      function matchVietnameseMeaning(userInput, wordItem) {
+        const normIn = normalizeForComparison(userInput);
+        const inNoParen = normalizeForComparison(stripParentheses(userInput));
+        const candidates = buildViCandidates(wordItem);
+        if (!normIn) return { isCorrect: false, matchType: 'none', matchedCandidate: null, candidates };
+        for (const cand of candidates) {
+          const normCand = normalizeForComparison(cand);
+          if (normIn === normCand || (inNoParen && inNoParen === normCand)) {
+            return { isCorrect: true, matchType: 'exact', matchedCandidate: cand, candidates };
+          }
+        }
+        const parts = normIn.split(/[;,/]+/).map((p) => normalizeForComparison(p)).filter(Boolean);
+        if (parts.length > 1) {
+          const normCands = candidates.map((c) => normalizeForComparison(c));
+          if (parts.every((p) => normCands.includes(p))) {
+            return { isCorrect: true, matchType: 'multi', matchedCandidate: userInput.trim(), candidates };
+          }
+        }
+        const stripPrefix = (s) =>
+          s.replace(/^(sự|việc|tính|nỗi|niềm|lòng|một cách|có tính|thuộc về)\s+/i, '').trim();
+        const sIn = stripPrefix(normIn);
+        for (const cand of candidates) {
+          const sCand = stripPrefix(normalizeForComparison(cand));
+          if (sIn && sCand && sIn.length >= 2 && sIn === sCand) {
+            return { isCorrect: true, matchType: 'prefix-normalized', matchedCandidate: cand, candidates };
+          }
+        }
+        return { isCorrect: false, matchType: 'none', matchedCandidate: null, candidates };
+      }
+      function matchEnglishWord(userInput, targetWord) {
+        const normIn = normalizeForComparison(userInput);
+        const normTarget = normalizeForComparison(targetWord);
+        if (!normIn || !normTarget) return { isCorrect: false, exactAccent: false };
+        if (normIn === normTarget) return { isCorrect: true, exactAccent: true };
+        if (stripLatinDiacritics(normIn) === stripLatinDiacritics(normTarget)) {
+          return { isCorrect: true, exactAccent: false };
+        }
+        return { isCorrect: false, exactAccent: false };
+      }
+      function computeCharDiff(expectedRaw = '', actualRaw = '') {
+        const expected = normalizeWhitespace(expectedRaw);
+        const actual = normalizeWhitespace(actualRaw);
+        const a = Array.from(actual);
+        const b = Array.from(expected);
+        const m = a.length;
+        const n = b.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = m - 1; i >= 0; i -= 1) {
+          for (let j = n - 1; j >= 0; j -= 1) {
+            dp[i][j] =
+              a[i].toLowerCase() === b[j].toLowerCase()
+                ? 1 + dp[i + 1][j + 1]
+                : Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+        const userTokens = [];
+        let i = 0;
+        let j = 0;
+        while (i < m && j < n) {
+          if (a[i].toLowerCase() === b[j].toLowerCase()) {
+            userTokens.push({ char: a[i], status: 'match' });
+            i += 1;
+            j += 1;
+          } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+            userTokens.push({ char: a[i], status: 'extra' });
+            i += 1;
+          } else {
+            userTokens.push({ char: b[j], status: 'missing' });
+            j += 1;
+          }
+        }
+        while (i < m) {
+          userTokens.push({ char: a[i], status: 'extra' });
+          i += 1;
+        }
+        while (j < n) {
+          userTokens.push({ char: b[j], status: 'missing' });
+          j += 1;
+        }
+        return { expected, actual, userTokens };
+      }
+      function generateWordHint(word = '', step = 1) {
+        const clean = normalizeWhitespace(word);
+        if (!clean || step <= 0) return '';
+        const chars = Array.from(clean);
+        const letterIndices = chars
+          .map((ch, idx) => (/[a-zA-ZÀ-ỹ0-9]/.test(ch) ? idx : -1))
+          .filter((idx) => idx !== -1);
+        if (!letterIndices.length) return clean;
+        const revealed = new Set([letterIndices[0]]);
+        if (letterIndices.length >= 5) revealed.add(letterIndices[letterIndices.length - 1]);
+        let added = 0;
+        for (let k = 1; k < letterIndices.length && added < Math.max(0, step - 1); k += 1) {
+          if (!revealed.has(letterIndices[k])) {
+            revealed.add(letterIndices[k]);
+            added += 1;
+          }
+        }
+        return chars
+          .map((ch, idx) => {
+            if (ch === ' ') return '  ';
+            if (!/[a-zA-ZÀ-ỹ0-9]/.test(ch)) return ch;
+            return revealed.has(idx) ? ch : '_';
+          })
+          .join(' ');
+      }
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function maskWordInSentence(sentence = '', targetWord = '') {
+        const cleanSentence = String(sentence || '');
+        const cleanWord = normalizeWhitespace(targetWord);
+        if (!cleanSentence || !cleanWord) return cleanSentence;
+        const parts = cleanWord.split(/\s+/);
+        if (parts.length > 1) {
+          const phrasePattern = new RegExp(`\\b${parts.map(escapeRegExp).join('\\s+')}\\b`, 'gi');
+          const replaced = cleanSentence.replace(phrasePattern, '_______');
+          if (replaced !== cleanSentence) return replaced;
+        }
+        const base = cleanWord.toLowerCase();
+        const stems = [base];
+        if (base.endsWith('e') && base.length > 3) stems.push(base.slice(0, -1));
+        if (base.endsWith('y') && base.length > 3) stems.push(`${base.slice(0, -1)}i`);
+        if (/^[a-z]*[bcdfghjklmnpqrstvwxyz][aeiou][bcdfghjklmnpqrstvwxyz]$/.test(base)) {
+          stems.push(`${base}${base.slice(-1)}`);
+        }
+        const pattern = new RegExp(
+          `\\b(?:${stems.map(escapeRegExp).join('|')})(?:s|es|ed|d|ing|er|ers|est|ly)?\\b`,
+          'gi'
+        );
+        return cleanSentence.replace(pattern, '_______');
+      }
+
+      /* =========================================================
+       * 4. STORAGE & HACKERS PACK SERVICE
+       * ========================================================= */
+      const STORAGE_KEYS = {
+        DECKS: 'evw_decks_v1',
+        ACTIVE_DECK_ID: 'evw_active_deck_v1',
+        SETTINGS: 'evw_settings_v1',
+        HACKERS_SYNCED_DAYS: 'evw_hackers_synced_days_v1',
+      };
+      const DEFAULT_SETTINGS = { theme: 'light', accent: 'en-US', rate: 1.0, autoPlayAudio: false };
+
+      function createId(prefix = 'id') {
+        return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+      function formatPos(rawPos) {
+        if (!rawPos) return '';
+        if (Array.isArray(rawPos)) return rawPos.map(formatPos).filter(Boolean).join(', ');
+        const clean = normalizeWhitespace(String(rawPos)).replace(/\.+$/, '');
+        return clean ? `${clean}.` : '';
+      }
+      function parseDerivativeEntry(entry) {
+        if (!entry) return null;
+        if (typeof entry === 'object' && entry.word) {
+          return {
+            word: normalizeWhitespace(entry.word),
+            partOfSpeech: normalizeWhitespace(entry.partOfSpeech || entry.pos || ''),
+            meaning: normalizeWhitespace(entry.meaning || entry.vi || ''),
+          };
+        }
+        const raw = normalizeWhitespace(String(entry));
+        if (!raw) return null;
+        const m = raw.match(/^([A-Za-zÀ-ỹ'\-\s]+?)\s*(?:\(([^)]+)\))?\s*(?::|-|–)\s*(.+)$/);
+        if (m) {
+          return {
+            word: normalizeWhitespace(m[1]),
+            partOfSpeech: m[2] ? formatPos(m[2]) : '',
+            meaning: normalizeWhitespace(m[3]),
+          };
+        }
+        return { word: raw, partOfSpeech: '', meaning: '' };
+      }
+      function parseCollocationEntry(entry) {
+        if (!entry) return null;
+        if (typeof entry === 'object' && entry.phrase) {
+          return {
+            phrase: normalizeWhitespace(entry.phrase),
+            meaning: normalizeWhitespace(entry.meaning || entry.vi || ''),
+          };
+        }
+        const raw = normalizeWhitespace(String(entry));
+        if (!raw) return null;
+        const idx = raw.indexOf(':');
+        if (idx > 0) {
+          return {
+            phrase: normalizeWhitespace(raw.slice(0, idx)),
+            meaning: normalizeWhitespace(raw.slice(idx + 1)),
+          };
+        }
+        return { phrase: raw, meaning: '' };
+      }
+      function normalizeWord(raw, index = 0, sourceLabel = '') {
+        if (!raw || typeof raw !== 'object') return null;
+        const isCompact = 'w' in raw && !('word' in raw);
+        const wordText = normalizeWhitespace(raw.word || raw.w || '');
+        if (!wordText) return null;
+        const meaningText = normalizeWhitespace(raw.meaning || raw.vi || '');
+        const derivatives = (Array.isArray(raw.derivatives) ? raw.derivatives : raw.der || [])
+          .map(parseDerivativeEntry)
+          .filter(Boolean);
+        const collocations = (Array.isArray(raw.collocations) ? raw.collocations : raw.phr || [])
+          .map(parseCollocationEntry)
+          .filter(Boolean);
+        const examples = (Array.isArray(raw.examples) ? raw.examples : raw.ex || [])
+          .map((ex) => {
+            if (!ex) return null;
+            if (typeof ex === 'string') return { en: normalizeWhitespace(ex), vi: '', source: sourceLabel || '' };
+            const en = normalizeWhitespace(ex.en || ex.sentence || '');
+            if (!en) return null;
+            return { en, vi: normalizeWhitespace(ex.vi || ex.translation || ''), source: normalizeWhitespace(ex.source || sourceLabel || '') };
+          })
+          .filter(Boolean);
+        const synonyms = (Array.isArray(raw.synonyms) ? raw.synonyms : raw.syn || []).map((s) => normalizeWhitespace(String(s))).filter(Boolean);
+        const antonyms = (Array.isArray(raw.antonyms) ? raw.antonyms : raw.ant || []).map((s) => normalizeWhitespace(String(s))).filter(Boolean);
+        const validStatuses = ['unlearned', 'learning', 'mastered'];
+        const status = validStatuses.includes(raw.status) ? raw.status : 'unlearned';
+        const id =
+          raw.id !== undefined && raw.id !== null && !isCompact
+            ? String(raw.id)
+            : isCompact
+              ? `word-${index + 1}-${wordText.toLowerCase().replace(/[^a-z0-9]/g, '')}`
+              : createId('vocab');
+        return {
+          id,
+          word: wordText,
+          phonetic: normalizeWhitespace(raw.phonetic || raw.ipa || ''),
+          partOfSpeech: formatPos(raw.partOfSpeech || raw.pos || ''),
+          meaning: meaningText,
+          acceptedViMeanings: buildViCandidates({
+            meaning: meaningText,
+            acceptedViMeanings: Array.isArray(raw.acceptedViMeanings) ? raw.acceptedViMeanings : [],
+          }),
+          derivatives,
+          collocations,
+          examples,
+          synonyms,
+          antonyms,
+          note: normalizeWhitespace(raw.note || ''),
+          frequency: Number(raw.frequency || raw.f || 0) || 0,
+          status,
+        };
+      }
+      function normalizeDeck(rawDeck) {
+        if (!rawDeck || typeof rawDeck !== 'object') return null;
+        if (Array.isArray(rawDeck.core_words)) {
+          const dayNum = Number(rawDeck.day || 0);
+          const padded = dayNum ? String(dayNum).padStart(2, '0') : '';
+          const topic = normalizeWhitespace(rawDeck.topic || `Day ${padded}`);
+          const sourceLabel = dayNum ? `Hackers TOEIC · Day ${padded}` : 'Hackers TOEIC';
+          const words = rawDeck.core_words
+            .map((w, idx) => normalizeWord(w, idx, `${sourceLabel} · #${w.id || idx + 1}`))
+            .filter(Boolean);
+          return {
+            id: dayNum ? `deck-hackers-day-${padded}` : createId('deck'),
+            name: dayNum ? `Hackers TOEIC Day ${padded}: ${topic}` : topic,
+            description: `${words.length} từ vựng trọng tâm (${topic})`,
+            source: sourceLabel,
+            createdAt: rawDeck.createdAt || new Date().toISOString(),
+            words,
+          };
+        }
+        const words = (Array.isArray(rawDeck.words) ? rawDeck.words : [])
+          .map((w, idx) => normalizeWord(w, idx, rawDeck.source || ''))
+          .filter(Boolean);
+        return {
+          id: rawDeck.id ? String(rawDeck.id) : createId('deck'),
+          name: normalizeWhitespace(rawDeck.name || rawDeck.title || 'Bộ từ mới'),
+          description: normalizeWhitespace(rawDeck.description || ''),
+          source: normalizeWhitespace(rawDeck.source || 'Tự tạo'),
+          createdAt: rawDeck.createdAt || new Date().toISOString(),
+          words,
+        };
+      }
+      function loadDecks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.DECKS);
+          if (!raw) {
+            const seed = [normalizeDeck({ ...SAMPLE_DECK_META, words: sampleVocab })].filter(Boolean);
+            localStorage.setItem(STORAGE_KEYS.DECKS, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || !parsed.length) {
+            const seed = [normalizeDeck({ ...SAMPLE_DECK_META, words: sampleVocab })].filter(Boolean);
+            return seed;
+          }
+          return parsed.map(normalizeDeck).filter(Boolean);
+        } catch {
+          return [normalizeDeck({ ...SAMPLE_DECK_META, words: sampleVocab })].filter(Boolean);
+        }
+      }
+      function saveDecks(decks) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.DECKS, JSON.stringify(decks));
+          return { ok: true };
+        } catch {
+          return { ok: false, error: 'Bộ nhớ localStorage đã đầy. Hãy xuất JSON để sao lưu!' };
+        }
+      }
+      function loadActiveDeckId(decks) {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.ACTIVE_DECK_ID);
+          if (saved && decks.some((d) => d.id === saved)) return saved;
+        } catch {}
+        return decks[0]?.id || null;
+      }
+      function saveActiveDeckId(id) {
+        try { if (id) localStorage.setItem(STORAGE_KEYS.ACTIVE_DECK_ID, id); } catch {}
+      }
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+          return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+        } catch {
+          return { ...DEFAULT_SETTINGS };
+        }
+      }
+      function saveSettings(s) {
+        try { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(s)); } catch {}
+      }
+      async function fetchFirstAvailableJson(paths) {
+        for (const p of paths) {
+          try {
+            const res = await fetch(p, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const ct = res.headers.get('content-type') || '';
+            if (ct.includes('text/html')) continue;
+            return await res.json();
+          } catch {}
+        }
+        return null;
+      }
+      async function fetchHackersManifest() {
+        return fetchFirstAvailableJson(['./public/data/manifest.json', './data/manifest.json']);
+      }
+      async function fetchHackersDayDeck(dayFile) {
+        const safe = String(dayFile || '').replace(/^\/+/, '');
+        const data = await fetchFirstAvailableJson([`./public/data/${safe}`, `./data/${safe}`]);
+        if (!data) throw new Error(`Không tìm thấy file public/data/${safe}`);
+        return normalizeDeck(data);
+      }
+      async function syncReadyHackersDecks(existingDecks = []) {
+        const manifest = await fetchHackersManifest();
+        if (!manifest || !Array.isArray(manifest.days)) return { manifest: null, addedDecks: [] };
+        let synced = [];
+        try { synced = JSON.parse(localStorage.getItem(STORAGE_KEYS.HACKERS_SYNCED_DAYS) || '[]'); } catch {}
+        const syncedSet = new Set(synced);
+        const existingIds = new Set(existingDecks.map((d) => d.id));
+        const addedDecks = [];
+        for (const dayInfo of manifest.days.filter((d) => d.status === 'ready' && d.file)) {
+          const padded = String(dayInfo.day).padStart(2, '0');
+          if (existingIds.has(`deck-hackers-day-${padded}`) || syncedSet.has(dayInfo.day)) continue;
+          try {
+            const deck = await fetchHackersDayDeck(dayInfo.file);
+            if (deck && deck.words.length > 0) {
+              if (dayInfo.title) deck.description = `${dayInfo.title} · ${deck.words.length} từ (${dayInfo.topic})`;
+              addedDecks.push(deck);
+              syncedSet.add(dayInfo.day);
+            }
+          } catch {}
+        }
+        try { localStorage.setItem(STORAGE_KEYS.HACKERS_SYNCED_DAYS, JSON.stringify(Array.from(syncedSet))); } catch {}
+        return { manifest, addedDecks };
+      }
+      function triggerJsonDownload(filename, obj) {
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      function parseImportedVocabText(rawText, fallbackName = 'Bộ từ nhập từ JSON') {
+        const trimmed = String(rawText || '').trim();
+        if (!trimmed) throw new Error('File JSON rỗng.');
+        let parsed;
+        try {
+          parsed = JSON.parse(trimmed);
+        } catch {
+          const lines = trimmed.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          const items = lines.map((l) => JSON.parse(l));
+          const deck = normalizeDeck({ name: fallbackName, source: 'Import JSONL', words: items });
+          return deck && deck.words.length > 0 ? [deck] : [];
+        }
+        if (Array.isArray(parsed)) {
+          if (parsed.length && (Array.isArray(parsed[0]?.words) || Array.isArray(parsed[0]?.core_words))) {
+            return parsed.map(normalizeDeck).filter((d) => d && d.words.length > 0);
+          }
+          const deck = normalizeDeck({ name: fallbackName, source: 'Import JSON', words: parsed });
+          return deck && deck.words.length > 0 ? [deck] : [];
+        }
+        if (parsed && Array.isArray(parsed.decks)) return parsed.decks.map(normalizeDeck).filter((d) => d && d.words.length > 0);
+        if (parsed && (Array.isArray(parsed.words) || Array.isArray(parsed.core_words))) {
+          const deck = normalizeDeck(parsed);
+          return deck && deck.words.length > 0 ? [deck] : [];
+        }
+        throw new Error('Không tìm thấy danh sách từ vựng (`words` hoặc `core_words`).');
+      }
+
+      /* =========================================================
+       * 5. TTS SERVICE (WEB SPEECH API)
+       * ========================================================= */
+      class TtsService {
+        constructor() {
+          this.activeUtterance = null;
+          this.voices = [];
+          this.isCancelling = false;
+          if (this.isSupported()) {
+            this.refreshVoices();
+            window.speechSynthesis.onvoiceschanged = () => this.refreshVoices();
+          }
+        }
+        isSupported() {
+          return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined';
+        }
+        refreshVoices() {
+          if (!this.isSupported()) return [];
+          this.voices = window.speechSynthesis.getVoices() || [];
+          return this.voices;
+        }
+        pickVoice(accent = 'en-US') {
+          const voices = this.voices.length ? this.voices : this.refreshVoices();
+          const target = accent.toLowerCase().replace('_', '-');
+          const matches = voices.filter((v) => v.lang && v.lang.toLowerCase().replace('_', '-') === target);
+          const hints = target === 'en-gb'
+            ? ['google uk', 'daniel', 'libby', 'ryan', 'sonia', 'hazel']
+            : ['google us', 'aria', 'jenny', 'guy', 'samantha', 'zira', 'david'];
+          for (const h of hints) {
+            const hit = matches.find((v) => v.name.toLowerCase().includes(h));
+            if (hit) return hit;
+          }
+          return matches[0] || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) || null;
+        }
+        stop() {
+          if (!this.isSupported()) return;
+          this.isCancelling = true;
+          this.activeUtterance = null;
+          try { window.speechSynthesis.cancel(); } catch {}
+          setTimeout(() => { this.isCancelling = false; }, 50);
+        }
+        speak(text, { accent = 'en-US', rate = 1.0, onStart, onEnd, onError } = {}) {
+          const content = String(text || '').trim();
+          if (!content) return Promise.resolve();
+          if (!this.isSupported()) {
+            const msg = 'Trình duyệt không hỗ trợ Web Speech API phát âm.';
+            onError?.(msg);
+            return Promise.reject(new Error(msg));
+          }
+          this.isCancelling = true;
+          try { window.speechSynthesis.cancel(); } catch {}
+          return new Promise((resolve, reject) => {
+            setTimeout(() => {
+              this.isCancelling = false;
+              const u = new window.SpeechSynthesisUtterance(content);
+              u.lang = accent === 'en-GB' ? 'en-GB' : 'en-US';
+              u.rate = Math.min(1.5, Math.max(0.5, Number(rate) || 1.0));
+              const voice = this.pickVoice(u.lang);
+              if (voice) u.voice = voice;
+              let settled = false;
+              u.onstart = () => onStart?.();
+              u.onend = () => {
+                if (this.activeUtterance === u) this.activeUtterance = null;
+                if (!settled) { settled = true; onEnd?.(); resolve(); }
+              };
+              u.onerror = (ev) => {
+                if (this.activeUtterance === u) this.activeUtterance = null;
+                if (settled) return;
+                settled = true;
+                if (this.isCancelling || ev?.error === 'canceled' || ev?.error === 'interrupted') {
+                  onEnd?.(); resolve(); return;
+                }
+                const msg = ev?.error === 'not-allowed'
+                  ? 'Trình duyệt đang chặn tự động phát âm. Hãy bấm nút Nghe để kích hoạt.'
+                  : 'Không thể phát âm trên trình duyệt này.';
+                onError?.(msg);
+                reject(new Error(msg));
+              };
+              this.activeUtterance = u;
+              try {
+                window.speechSynthesis.speak(u);
+              } catch (e) {
+                const msg = 'Lỗi Web Speech API: ' + (e?.message || '');
+                onError?.(msg);
+                reject(new Error(msg));
+              }
+            }, 30);
+          });
+        }
+      }
+      const ttsService = new TtsService();
+
+      /* =========================================================
+       * 6. PDF READER & PARSER SERVICES
+       * ========================================================= */
+      function ensurePdfJs() {
+        if (!window.pdfjsLib) {
+          throw new Error('Không tải được thư viện pdf.js từ CDN. Hãy kiểm tra Internet hoặc chạy bản Vite (npm run dev).');
+        }
+        return window.pdfjsLib;
+      }
+      function mapPdfError(err) {
+        const name = err?.name || '';
+        const msg = String(err?.message || '');
+        if (name === 'PasswordException' || /password/i.test(msg)) {
+          return new Error('File PDF được bảo vệ bằng mật khẩu / mã hóa. Hãy mở khóa trước khi tải lên.');
+        }
+        if (name === 'InvalidPDFException' || /invalid pdf/i.test(msg)) {
+          return new Error('File không đúng định dạng PDF hợp lệ hoặc đã bị hỏng.');
+        }
+        return new Error(msg || 'Không thể đọc file PDF này.');
+      }
+      async function inspectPdfFile(file) {
+        const pdfjs = ensurePdfJs();
+        try {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjs.getDocument({ data: buf }).promise;
+          try {
+            let title = '';
+            try { const meta = await pdf.getMetadata(); title = meta?.info?.Title || ''; } catch {}
+            return { numPages: pdf.numPages, title: String(title || '').trim() };
+          } finally {
+            await pdf.destroy();
+          }
+        } catch (err) {
+          throw mapPdfError(err);
+        }
+      }
+      function reconstructLinesFromItems(items = []) {
+        const positioned = items
+          .filter((it) => typeof it.str === 'string' && it.str.length > 0)
+          .map((it) => {
+            const tx = it.transform || [1, 0, 0, 1, 0, 0];
+            return { str: it.str, x: tx[4] || 0, y: tx[5] || 0, width: it.width || 0, height: Math.abs(tx[3] || it.height || 10) };
+          });
+        if (!positioned.length) return '';
+        const rows = [];
+        for (const tk of positioned) {
+          let row = rows.find((r) => Math.abs(r.y - tk.y) <= 3.5);
+          if (!row) { row = { y: tk.y, tokens: [tk], maxHeight: tk.height }; rows.push(row); }
+          else { row.tokens.push(tk); row.maxHeight = Math.max(row.maxHeight, tk.height); }
+        }
+        rows.sort((a, b) => b.y - a.y);
+        const lines = [];
+        let prevY = null;
+        for (const row of rows) {
+          row.tokens.sort((a, b) => a.x - b.x);
+          let line = '';
+          let prevRight = null;
+          for (const tk of row.tokens) {
+            if (prevRight !== null && tk.x - prevRight > Math.max(2.5, tk.height * 0.22) && !line.endsWith(' ') && !tk.str.startsWith(' ')) {
+              line += ' ';
+            }
+            line += tk.str;
+            prevRight = tk.x + (tk.width || tk.str.length * tk.height * 0.45);
+          }
+          const trimmed = line.replace(/\s+/g, ' ').trim();
+          if (!trimmed) continue;
+          if (prevY !== null && prevY - row.y > Math.max(18, row.maxHeight * 1.7)) lines.push('');
+          lines.push(trimmed);
+          prevY = row.y;
+        }
+        return lines.join('\n');
+      }
+      async function extractPdfTextRange(file, { startPage = 1, endPage, onProgress } = {}) {
+        const pdfjs = ensurePdfJs();
+        try {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjs.getDocument({ data: buf }).promise;
+          try {
+            const totalPages = pdf.numPages;
+            const safeStart = Math.max(1, Math.min(Number(startPage) || 1, totalPages));
+            const safeEnd = Math.max(safeStart, Math.min(Number(endPage) || totalPages, totalPages));
+            const pagesToRead = safeEnd - safeStart + 1;
+            const pages = [];
+            let totalChars = 0;
+            for (let p = safeStart; p <= safeEnd; p += 1) {
+              const page = await pdf.getPage(p);
+              const tc = await page.getTextContent();
+              const text = reconstructLinesFromItems(tc.items);
+              const charCount = text.replace(/\s+/g, '').length;
+              totalChars += charCount;
+              pages.push({ pageNumber: p, text, charCount });
+              const done = p - safeStart + 1;
+              onProgress?.({ currentPage: p, doneCount: done, totalToRead: pagesToRead, percent: Math.round((done / pagesToRead) * 100) });
+            }
+            const avgCharsPerPage = pagesToRead > 0 ? totalChars / pagesToRead : 0;
+            return {
+              totalPages,
+              startPage: safeStart,
+              endPage: safeEnd,
+              pages,
+              fullText: pages.map((p) => `--- TRANG ${p.pageNumber} ---\n${p.text}`).join('\n\n'),
+              isLikelyScanned: avgCharsPerPage < 25,
+              avgCharsPerPage: Math.round(avgCharsPerPage),
+            };
+          } finally {
+            await pdf.destroy();
+          }
+        } catch (err) {
+          throw mapPdfError(err);
+        }
+      }
+      async function renderPdfPagesToImages(file, { startPage = 1, endPage, scale = 1.45, maxPages = 8, onProgress } = {}) {
+        const pdfjs = ensurePdfJs();
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjs.getDocument({ data: buf }).promise;
+        try {
+          const totalPages = pdf.numPages;
+          const safeStart = Math.max(1, Math.min(Number(startPage) || 1, totalPages));
+          const requestedEnd = Math.max(safeStart, Math.min(Number(endPage) || safeStart, totalPages));
+          const cappedEnd = Math.min(requestedEnd, safeStart + maxPages - 1);
+          const totalToRender = cappedEnd - safeStart + 1;
+          const images = [];
+          for (let p = safeStart; p <= cappedEnd; p += 1) {
+            const page = await pdf.getPage(p);
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            images.push({ pageNumber: p, mimeType: 'image/jpeg', base64: dataUrl.split(',')[1] || '', dataUrl });
+            const done = p - safeStart + 1;
+            onProgress?.({ currentPage: p, doneCount: done, totalToRead: totalToRender, percent: Math.round((done / totalToRender) * 100) });
+          }
+          return { images, renderedRange: [safeStart, cappedEnd], wasCapped: requestedEnd > cappedEnd };
+        } finally {
+          await pdf.destroy();
+        }
+      }
+
+      const POS_PATTERN = '(?:n|v|vt|vi|adj|adv|prep|conj|pron|det|phr|idm|noun|verb|adjective|adverb)';
+      const SECTION_LABELS = {
+        der: /^(?:[-•*]\s*)?(?:der\.?|derivatives?|word\s*family|từ\s*phái\s*sinh|gia\s*đình\s*từ|họ\s*từ)\s*[:：\-–]?\s*(.*)$/i,
+        phr: /^(?:[-•*]\s*)?(?:collocations?|collocation|phr\.?|phrases?|structures?|cụm\s*từ(?:\s*đi\s*kèm)?|cấu\s*trúc)\s*[:：\-–]?\s*(.*)$/i,
+        ex: /^(?:[-•*]\s*)?(?:ex\.?|examples?|ví\s*dụ|vd)\s*[:：\-–]?\s*(.*)$/i,
+        syn: /^(?:[-•*]\s*)?(?:syn\.?|synonyms?|đồng\s*nghĩa)\s*[:：\-–]?\s*(.*)$/i,
+        ant: /^(?:[-•*]\s*)?(?:ant\.?|antonyms?|trái\s*nghĩa)\s*[:：\-–]?\s*(.*)$/i,
+        note: /^(?:[-•*]\s*)?(?:note|notes|tip|lưu\s*ý|ghi\s*chú|phân\s*biệt)\s*[:：\-–]?\s*(.*)$/i,
+        meaning: /^(?:[-•*]\s*)?(?:meaning|nghĩa|vi)\s*[:：\-–]\s*(.+)$/i,
+      };
+      function cleanPosToken(raw = '') {
+        const tk = normalizeWhitespace(raw).replace(/[()[\].]/g, '').toLowerCase();
+        const map = { noun: 'n.', n: 'n.', verb: 'v.', v: 'v.', vt: 'v.', vi: 'v.', adjective: 'adj.', adj: 'adj.', adverb: 'adv.', adv: 'adv.' };
+        return map[tk] || (tk ? `${tk}.` : '');
+      }
+      function isVietnameseHeavy(line = '') {
+        return /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i.test(line);
+      }
+      function parseEntryHeaderLine(line) {
+        const clean = normalizeWhitespace(line);
+        if (!clean || /^---\s*TRANG\s+\d+\s*---$/i.test(clean) || Object.values(SECTION_LABELS).some((re) => re.test(clean))) return null;
+        const numberedRegex = new RegExp(
+          `^(\\d{1,3})[.)\\]]\\s+([A-Za-zÀ-ỹ][A-Za-zÀ-ỹ'\\-\\s]{0,35}?)` +
+          `(?:\\s*[★☆*]+)?` +
+          `(?:\\s*(?:\\((${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*)\\.?\\)|\\[(${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*)\\.?\\]))?` +
+          `(?:\\s*(/[^/]+/))?` +
+          `(?:\\s*(?:\\((${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*)\\.?\\)|\\[(${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*)\\.?\\]))?` +
+          `(?:\\s*[:：\\-–]?\\s*(.*))?$`
+        );
+        const m = clean.match(numberedRegex);
+        if (m) {
+          const headword = normalizeWhitespace(m[2]);
+          const posRaw = m[3] || m[4] || m[6] || m[7] || '';
+          const ipaRaw = m[5] || '';
+          const tail = normalizeWhitespace(m[8] || '');
+          if (headword.split(/\s+/).length > 3 && !posRaw && !ipaRaw) return null;
+          return {
+            word: headword.replace(/[★☆*]+/g, '').trim(),
+            phonetic: normalizeWhitespace(ipaRaw),
+            partOfSpeech: posRaw ? posRaw.split(/[,/]/).map(cleanPosToken).filter(Boolean).join(', ') : '',
+            meaning: tail.replace(/^[:：\-–]+\s*/, '').trim(),
+          };
+        }
+        const unnumberedRegex = new RegExp(
+          `^([A-Za-z][A-Za-z'\\-]{1,30}(?:\\s+[A-Za-z'\\-]{1,20}){0,2})(?:\\s*[★☆*]+)?\\s+(?:(?:/[^/]+/)|(?:\\(${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*\\.?\\))|(?:\\[${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*\\.?\\])).*$`
+        );
+        if (unnumberedRegex.test(clean) && !/[.!?]$/.test(clean.split('/')[0])) {
+          let rem = clean;
+          let ipa = '';
+          let pos = '';
+          const ipaM = rem.match(/((?:UK\s*)?\/[^/]+\/(?:\s*\|\s*US\s*\/[^/]+\/)?)/i);
+          if (ipaM) { ipa = normalizeWhitespace(ipaM[1]); rem = rem.replace(ipaM[0], ' '); }
+          const posM = rem.match(new RegExp(`(?:\\((${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*)\\.?\\)|\\[(${POS_PATTERN}(?:\\s*[,/]\\s*${POS_PATTERN})*)\\.?\\])`, 'i'));
+          if (posM) { pos = posM[1] || posM[2] || ''; rem = rem.replace(posM[0], ' '); }
+          const pieces = rem.split(/\s*[:：\-–|]\s*/);
+          const wordCand = normalizeWhitespace(pieces[0]).replace(/[★☆*]+/g, '').trim();
+          const tailMeaning = normalizeWhitespace(pieces.slice(1).join(' - '));
+          if (wordCand && wordCand.split(/\s+/).length <= 3) {
+            return {
+              word: wordCand,
+              phonetic: ipa,
+              partOfSpeech: pos ? pos.split(/[,/]/).map(cleanPosToken).filter(Boolean).join(', ') : '',
+              meaning: tailMeaning.replace(/^[:：\-–]+\s*/, '').trim(),
+            };
+          }
+        }
+        return null;
+      }
+      function parseVocabOffline(pagesOrText) {
+        const pageBlocks = Array.isArray(pagesOrText) ? pagesOrText : [{ pageNumber: 1, text: String(pagesOrText || '') }];
+        const entries = [];
+        let current = null;
+        let activeSection = null;
+        const flush = () => {
+          if (!current || !current.word) return;
+          const norm = normalizeWord({ ...current, acceptedViMeanings: buildViCandidates(current) }, entries.length, current._pageLabel);
+          if (norm) entries.push(norm);
+          current = null;
+          activeSection = null;
+        };
+        for (const page of pageBlocks) {
+          const pageLabel = `Trang ${page.pageNumber || 1}`;
+          for (const rawLine of String(page.text || '').split(/\r?\n/)) {
+            const line = normalizeWhitespace(rawLine);
+            if (!line) { activeSection = null; continue; }
+            const header = parseEntryHeaderLine(line);
+            if (header) {
+              flush();
+              current = { ...header, derivatives: [], collocations: [], examples: [], synonyms: [], antonyms: [], note: '', status: 'unlearned', _pageLabel: pageLabel };
+              continue;
+            }
+            if (!current) continue;
+            let matched = false;
+            for (const [key, regex] of Object.entries(SECTION_LABELS)) {
+              const sm = line.match(regex);
+              if (sm) {
+                matched = true;
+                const payload = normalizeWhitespace(sm[1] || '');
+                if (key === 'meaning') { current.meaning = current.meaning ? `${current.meaning}; ${payload}` : payload; activeSection = null; }
+                else {
+                  activeSection = key;
+                  if (payload) appendSection(current, key, payload, pageLabel);
+                }
+                break;
+              }
+            }
+            if (matched) continue;
+            if (!current.phonetic && /^((?:UK\s*)?\/[^/]+\/(?:\s*\|\s*US\s*\/[^/]+\/)?)$/i.test(line)) {
+              current.phonetic = line; continue;
+            }
+            if (activeSection) { appendSection(current, activeSection, line, pageLabel); continue; }
+            if (!current.meaning && isVietnameseHeavy(line)) current.meaning = line;
+          }
+        }
+        flush();
+        return entries;
+      }
+      function appendSection(entry, key, content, pageLabel) {
+        const items = content.split(/\s*[;|•]\s*/).map(normalizeWhitespace).filter(Boolean);
+        if (key === 'der') items.forEach((it) => { const p = parseDerivativeEntry(it); if (p) entry.derivatives.push(p); });
+        else if (key === 'phr') items.forEach((it) => { const p = parseCollocationEntry(it); if (p) entry.collocations.push(p); });
+        else if (key === 'syn') entry.synonyms.push(...items);
+        else if (key === 'ant') entry.antonyms.push(...items);
+        else if (key === 'note') entry.note = entry.note ? `${entry.note} ${content}` : content;
+        else if (key === 'ex') {
+          const clean = content.replace(/^[-•*]\s*/, '');
+          const lastEx = entry.examples[entry.examples.length - 1];
+          if (lastEx && !lastEx.vi && isVietnameseHeavy(clean) && !/^[A-Z][a-z]+\s+[a-z]+/.test(clean)) {
+            lastEx.vi = clean.replace(/^[-•*→:]\s*/, '');
+            return;
+          }
+          const arrow = clean.match(/^(.+?)\s*(?:→|->|=>|—|\|)\s*(.+)$/);
+          if (arrow) entry.examples.push({ en: normalizeWhitespace(arrow[1]), vi: normalizeWhitespace(arrow[2]), source: pageLabel });
+          else entry.examples.push({ en: clean, vi: '', source: pageLabel });
+        }
+      }
+      async function parseVocabWithAI({ pages = [], rawText = '', images = [], provider = 'gemini', apiKey = '', model = '' }) {
+        if (!apiKey.trim()) throw new Error('Vui lòng nhập API Key.');
+        const prompt = `Trích xuất toàn bộ từ vựng sang JSON array hợp lệ (không bọc markdown) với các trường: word, phonetic, partOfSpeech, meaning, acceptedViMeanings (array), derivatives ([{word, partOfSpeech, meaning}]), collocations ([{phrase, meaning}]), examples ([{en, vi, source}]), synonyms, antonyms, note.\n`;
+        const srcText = pages.length ? pages.map((p) => `--- TRANG ${p.pageNumber} ---\n${p.text}`).join('\n\n') : rawText;
+        let rawResp = '';
+        if (provider === 'openai') {
+          const userContent = images.length
+            ? [{ type: 'text', text: prompt }, ...images.map((im) => ({ type: 'image_url', image_url: { url: im.dataUrl } }))]
+            : `${prompt}\n${srcText}`;
+          const res = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey.trim()}` },
+            body: JSON.stringify({ model: model || 'gpt-4o-mini', temperature: 0.15, messages: [{ role: 'user', content: userContent }] }),
+          });
+          if (!res.ok) throw new Error(`OpenAI API lỗi HTTP ${res.status}`);
+          const d = await res.json();
+          rawResp = d?.choices?.[0]?.message?.content || '';
+        } else {
+          const parts = [{ text: images.length ? prompt : `${prompt}\n${srcText}` }];
+          images.forEach((im) => parts.push({ inlineData: { mimeType: 'image/jpeg', data: im.base64 } }));
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(apiKey.trim())}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 0.15, responseMimeType: 'application/json' } }),
+            }
+          );
+          if (!res.ok) throw new Error(`Gemini API lỗi HTTP ${res.status}`);
+          const d = await res.json();
+          rawResp = d?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+        const cleaned = rawResp.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        const arr = JSON.parse(cleaned);
+        return (Array.isArray(arr) ? arr : arr.words || []).map((w, i) => normalizeWord(w, i)).filter(Boolean);
+      }
+
+      /* =========================================================
+       * 7. HOOKS
+       * ========================================================= */
+      function isEditableElement(target) {
+        if (!target || !(target instanceof HTMLElement)) return false;
+        const tag = target.tagName.toLowerCase();
+        return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
+      }
+      function useKeyboardShortcuts(handlers, { enabled = true, allowInInputKeys = [] } = {}) {
+        const hRef = useRef(handlers);
+        hRef.current = handlers;
+        const kRef = useRef(allowInInputKeys);
+        kRef.current = allowInInputKeys;
+        useEffect(() => {
+          if (!enabled) return;
+          const onKey = (ev) => {
+            if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+            if (isEditableElement(ev.target) && !kRef.current.includes(ev.key)) return;
+            const fn = hRef.current?.[ev.key] || hRef.current?.[ev.key.toLowerCase()];
+            if (typeof fn === 'function') fn(ev);
+          };
+          window.addEventListener('keydown', onKey);
+          return () => window.removeEventListener('keydown', onKey);
+        }, [enabled]);
+      }
+      function useFullscreen(containerRef) {
+        const [isFullscreen, setIsFullscreen] = useState(false);
+        const enter = useCallback(async () => {
+          setIsFullscreen(true);
+          try { if (containerRef?.current?.requestFullscreen) await containerRef.current.requestFullscreen(); } catch {}
+        }, [containerRef]);
+        const exit = useCallback(async () => {
+          setIsFullscreen(false);
+          try { if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen(); } catch {}
+        }, []);
+        const toggleFullscreen = useCallback(() => {
+          if (isFullscreen) exit();
+          else enter();
+        }, [isFullscreen, enter, exit]);
+        useEffect(() => {
+          const onChange = () => { if (!document.fullscreenElement) setIsFullscreen(false); };
+          document.addEventListener('fullscreenchange', onChange);
+          return () => document.removeEventListener('fullscreenchange', onChange);
+        }, []);
+        useEffect(() => {
+          if (!isFullscreen) return;
+          const prev = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          return () => { document.body.style.overflow = prev; };
+        }, [isFullscreen]);
+        useEffect(() => {
+          const onKey = (ev) => {
+            if (ev.key === 'Escape' && isFullscreen) { ev.preventDefault(); exit(); return; }
+            if (!ev.ctrlKey && !ev.metaKey && !ev.altKey && (ev.key === 'f' || ev.key === 'F') && !isEditableElement(ev.target)) {
+              ev.preventDefault(); toggleFullscreen();
+            }
+          };
+          window.addEventListener('keydown', onKey);
+          return () => window.removeEventListener('keydown', onKey);
+        }, [isFullscreen, exit, toggleFullscreen]);
+        return { isFullscreen, toggleFullscreen };
+      }
+
+      /* =========================================================
+       * 8. SHARED UI COMPONENTS
+       * ========================================================= */
+      function AudioButton({ text, accent = 'en-US', rate = 1.0, label, size = 'md', variant = 'soft', className = '', onError }) {
+        const [isSpeaking, setIsSpeaking] = useState(false);
+        const supported = ttsService.isSupported();
+        useEffect(() => () => setIsSpeaking(false), [text]);
+        const handlePlay = async (e) => {
+          e.stopPropagation();
+          if (!text) return;
+          if (!supported) { onError?.('Trình duyệt không hỗ trợ Web Speech API.'); return; }
+          if (isSpeaking) { ttsService.stop(); setIsSpeaking(false); return; }
+          try {
+            await ttsService.speak(text, {
+              accent,
+              rate,
+              onStart: () => setIsSpeaking(true),
+              onEnd: () => setIsSpeaking(false),
+              onError: (m) => { setIsSpeaking(false); onError?.(m); },
+            });
+          } catch { setIsSpeaking(false); }
+        };
+        const sz = { xs: 'h-7 px-2 text-xs gap-1', sm: 'h-8 px-2.5 text-xs gap-1.5', md: 'h-9 px-3 text-sm gap-1.5', lg: 'h-11 px-4 text-sm font-medium gap-2' }[size];
+        const vr = {
+          soft: isSpeaking ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70',
+          primary: 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 shadow-sm',
+          ghost: 'bg-transparent text-slate-600 border-slate-200 hover:bg-slate-100 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-800',
+        }[variant];
+        return (
+          <button type="button" onClick={handlePlay} disabled={!text || !supported} className={`inline-flex items-center justify-center rounded-xl border font-medium transition-all disabled:opacity-45 ${sz} ${vr} ${className}`}>
+            {!supported ? <SvgIcon name="VolumeX" className="h-4 w-4" /> : isSpeaking ? (
+              <span className="inline-flex h-3.5 items-end gap-0.5 px-0.5"><span className="w-0.5 h-3.5 rounded-full bg-current origin-bottom animate-wave-1" /><span className="w-0.5 h-3.5 rounded-full bg-current origin-bottom animate-wave-2" /><span className="w-0.5 h-3.5 rounded-full bg-current origin-bottom animate-wave-3" /></span>
+            ) : <SvgIcon name="Volume2" className="h-4 w-4" />}
+            {label && <span>{label}</span>}
+          </button>
+        );
+      }
+
+      function WordDetailPanel({ wordItem, accent = 'en-US', rate = 1.0, showHeader = true, onAudioError }) {
+        if (!wordItem) return null;
+        const { word, phonetic, partOfSpeech, meaning, derivatives = [], collocations = [], examples = [], synonyms = [], antonyms = [], note = '', frequency = 0 } = wordItem;
+        return (
+          <div className="space-y-4 text-left">
+            {showHeader && (
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{word}</h3>
+                      {partOfSpeech && <span className="rounded-md bg-indigo-100 dark:bg-indigo-950 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">{partOfSpeech}</span>}
+                      {frequency > 0 && (
+                        <span className="inline-flex items-center gap-0.5 text-amber-400">
+                          {Array.from({ length: Math.min(3, frequency) }).map((_, i) => <SvgIcon key={i} name="Star" className="h-3.5 w-3.5" filled />)}
+                        </span>
+                      )}
+                    </div>
+                    {phonetic && <p className="mt-1 font-mono text-xs sm:text-sm text-slate-500 dark:text-slate-400">{phonetic}</p>}
+                  </div>
+                  <AudioButton text={word} accent={accent} rate={rate} label="Nghe từ" size="sm" onError={onAudioError} />
+                </div>
+                {meaning && <p className="mt-3 text-base sm:text-lg font-semibold text-emerald-700 dark:text-emerald-300">{meaning}</p>}
+              </div>
+            )}
+
+            {derivatives.length > 0 && (
+              <section className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-3.5">
+                <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                  <SvgIcon name="GitBranch" className="h-3.5 w-3.5" />
+                  <span>Từ phái sinh (Derivatives / der.)</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {derivatives.map((der, idx) => (
+                    <div key={idx} className="flex items-start justify-between gap-2 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 px-3 py-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-semibold text-sm">{der.word}</span>
+                          {der.partOfSpeech && <span className="rounded bg-violet-100 dark:bg-violet-950/70 px-1.5 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300">{der.partOfSpeech}</span>}
+                        </div>
+                        {der.meaning && <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{der.meaning}</p>}
+                      </div>
+                      <AudioButton text={der.word} accent={accent} rate={rate} size="xs" variant="ghost" onError={onAudioError} />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {collocations.length > 0 && (
+              <section className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-3.5">
+                <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                  <SvgIcon name="Link2" className="h-3.5 w-3.5" />
+                  <span>Cụm từ đi kèm (Collocations / Phrases)</span>
+                </div>
+                <ul className="space-y-2">
+                  {collocations.map((col, idx) => (
+                    <li key={idx} className="flex items-start justify-between gap-2 rounded-lg bg-sky-50/60 dark:bg-sky-950/25 border border-sky-100 dark:border-sky-900/40 px-3 py-2">
+                      <div className="text-sm">
+                        <span className="font-semibold">{col.phrase}</span>
+                        {col.meaning && <span className="text-slate-600 dark:text-slate-300"> — {col.meaning}</span>}
+                      </div>
+                      <AudioButton text={col.phrase.replace(/\bsb\b/gi, 'somebody').replace(/\bsth\b/gi, 'something')} accent={accent} rate={rate} size="xs" variant="ghost" onError={onAudioError} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {(synonyms.length > 0 || antonyms.length > 0) && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {synonyms.length > 0 && (
+                  <div className="rounded-xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 px-3.5 py-2.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">Đồng nghĩa (Syn.)</div>
+                    <div className="flex flex-wrap gap-1.5">{synonyms.map((s, i) => <span key={i} className="rounded-md bg-white dark:bg-slate-900 px-2 py-0.5 text-xs border border-emerald-200/80 dark:border-emerald-800/60">{s}</span>)}</div>
+                  </div>
+                )}
+                {antonyms.length > 0 && (
+                  <div className="rounded-xl border border-rose-200/70 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-950/20 px-3.5 py-2.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-1.5">Trái nghĩa (Ant.)</div>
+                    <div className="flex flex-wrap gap-1.5">{antonyms.map((a, i) => <span key={i} className="rounded-md bg-white dark:bg-slate-900 px-2 py-0.5 text-xs border border-rose-200/80 dark:border-rose-800/60">{a}</span>)}</div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {examples.length > 0 && (
+              <section className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-3.5">
+                <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  <SvgIcon name="BookOpen" className="h-3.5 w-3.5" />
+                  <span>Ví dụ trong sách</span>
+                </div>
+                <div className="space-y-2.5">
+                  {examples.map((ex, idx) => (
+                    <div key={idx} className="rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3">
+                      <div className="flex items-start justify-between gap-2.5">
+                        <p className="text-sm font-medium leading-relaxed">{ex.en}</p>
+                        <AudioButton text={ex.en} accent={accent} rate={rate} size="xs" variant="ghost" onError={onAudioError} />
+                      </div>
+                      {ex.vi && <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">{ex.vi}</p>}
+                      {ex.source && <span className="mt-1.5 inline-block rounded bg-slate-200/70 dark:bg-slate-700/70 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">{ex.source}</span>}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {note && (
+              <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                <SvgIcon name="Lightbulb" className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                <p><span className="font-semibold">Lưu ý: </span>{note}</p>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      function PracticeFullscreenShell({ title, modeBadge, currentIndex = 0, totalCount = 0, headerControls, bottomBar, children }) {
+        const shellRef = useRef(null);
+        const { isFullscreen, toggleFullscreen } = useFullscreen(shellRef);
+        const displayCurrent = totalCount > 0 ? Math.min(currentIndex + 1, totalCount) : 0;
+        const pct = totalCount > 0 ? Math.round((displayCurrent / totalCount) * 100) : 0;
+        return (
+          <div
+            ref={shellRef}
+            className={
+              isFullscreen
+                ? 'practice-fullscreen-root fixed inset-0 z-50 w-screen h-dvh flex flex-col overflow-hidden bg-slate-50 dark:bg-slate-950'
+                : 'practice-fullscreen-root flex flex-col h-[calc(100dvh-6rem)] min-h-[500px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft overflow-hidden'
+            }
+          >
+            <div className="shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-5 sm:py-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <h2 className="text-sm sm:text-base font-bold truncate">{title}</h2>
+                  {modeBadge && <span className="hidden sm:inline-flex items-center rounded-full bg-indigo-50 dark:bg-indigo-950/70 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">{modeBadge}</span>}
+                  <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-mono font-semibold">{displayCurrent} / {totalCount}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 ml-auto">
+                  {headerControls}
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all ${
+                      isFullscreen ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-sm' : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm'
+                    }`}
+                  >
+                    <SvgIcon name={isFullscreen ? 'Minimize2' : 'Maximize2'} className="h-4 w-4 shrink-0" />
+                    <span>{isFullscreen ? 'Thu nhỏ' : 'Phóng to'}</span>
+                    {isFullscreen && <kbd className="hidden md:inline-block rounded bg-white/20 dark:bg-slate-900/20 px-1.5 py-0.5 text-[10px] font-mono">Esc</kbd>}
+                  </button>
+                </div>
+              </div>
+              <div className="h-1 w-full bg-slate-100 dark:bg-slate-800">
+                <div className="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300" style={{ width: `${pct}%` }} />
+              </div>
+            </div>
+            <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
+              <div className="min-h-full w-full max-w-4xl mx-auto px-3.5 py-4 sm:px-6 md:p-8 flex flex-col">
+                <div className="my-auto w-full">{children}</div>
+              </div>
+            </div>
+            {bottomBar && (
+              <div className="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-3.5 py-3 sm:px-6">
+                <div className="max-w-4xl mx-auto">{bottomBar}</div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      function shuffleOrderIds(list, avoidFirstId = null) {
+        const arr = [...list];
+        for (let i = arr.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        if (arr.length > 1 && avoidFirstId && arr[0] === avoidFirstId) {
+          [arr[0], arr[1]] = [arr[1], arr[0]];
+        }
+        return arr;
+      }
+
+      /* =========================================================
+       * 9. FLASHCARD VIEW
+       * ========================================================= */
+      function FlashcardView({ deck, accent, rate, onUpdateWordStatus, onGoToImport }) {
+        const [onlyUnlearned, setOnlyUnlearned] = useState(false);
+        const [isShuffled, setIsShuffled] = useState(false);
+        const [autoPlay, setAutoPlay] = useState(false);
+        const [shuffledOrder, setShuffledOrder] = useState([]);
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const [isFlipped, setIsFlipped] = useState(false);
+        const [audioWarning, setAudioWarning] = useState('');
+
+        const words = deck?.words || [];
+        const filteredWords = useMemo(() => {
+          const base = onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words;
+          if (!isShuffled) return base;
+          const map = new Map(base.map((w) => [w.id, w]));
+          const ordered = shuffledOrder.map((id) => map.get(id)).filter(Boolean);
+          const seen = new Set(ordered.map((w) => w.id));
+          base.forEach((w) => { if (!seen.has(w.id)) ordered.push(w); });
+          return ordered;
+        }, [words, onlyUnlearned, isShuffled, shuffledOrder]);
+
+        useEffect(() => { setCurrentIndex(0); setIsFlipped(false); setIsShuffled(false); setShuffledOrder([]); setAudioWarning(''); }, [deck?.id]);
+        useEffect(() => { if (currentIndex >= filteredWords.length && filteredWords.length > 0) setCurrentIndex(filteredWords.length - 1); }, [filteredWords.length, currentIndex]);
+        useEffect(() => () => ttsService.stop(), []);
+
+        const currentWord = filteredWords[currentIndex] || null;
+        useEffect(() => {
+          if (autoPlay && currentWord) ttsService.speak(currentWord.word, { accent, rate, onError: setAudioWarning }).catch(() => {});
+        }, [autoPlay, deck?.id, currentWord?.id, accent, rate]);
+
+        const goPrev = useCallback(() => { if (filteredWords.length) { setIsFlipped(false); setCurrentIndex((p) => (p > 0 ? p - 1 : filteredWords.length - 1)); } }, [filteredWords.length]);
+        const goNext = useCallback(() => { if (filteredWords.length) { setIsFlipped(false); setCurrentIndex((p) => (p < filteredWords.length - 1 ? p + 1 : 0)); } }, [filteredWords.length]);
+
+        const handleSetStatus = useCallback((status, advance = false) => {
+          if (!currentWord) return;
+          onUpdateWordStatus(deck.id, currentWord.id, status);
+          if (advance && filteredWords.length > 1) {
+            setTimeout(() => {
+              setIsFlipped(false);
+              if (onlyUnlearned && status === 'mastered') setCurrentIndex((p) => (p >= filteredWords.length - 1 ? 0 : p));
+              else setCurrentIndex((p) => (p < filteredWords.length - 1 ? p + 1 : 0));
+            }, 120);
+          }
+        }, [currentWord, deck?.id, onUpdateWordStatus, filteredWords.length, onlyUnlearned]);
+
+        useKeyboardShortcuts({
+          ' ': (e) => { if (currentWord) { e.preventDefault(); setIsFlipped((v) => !v); } },
+          ArrowLeft: (e) => { e.preventDefault(); goPrev(); },
+          ArrowRight: (e) => { e.preventDefault(); goNext(); },
+          r: () => { if (currentWord) ttsService.speak(currentWord.word, { accent, rate, onError: setAudioWarning }).catch(() => {}); },
+          1: () => handleSetStatus('unlearned'),
+          2: () => handleSetStatus('learning'),
+          3: () => handleSetStatus('mastered'),
+        });
+
+        const badgeMap = {
+          unlearned: { label: 'Chưa thuộc', cls: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+          learning: { label: 'Đang nhớ', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300' },
+          mastered: { label: 'Đã thuộc', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300' },
+        };
+        const badge = badgeMap[currentWord?.status] || badgeMap.unlearned;
+
+        return (
+          <PracticeFullscreenShell
+            title="Flashcard"
+            modeBadge={deck?.name}
+            currentIndex={currentIndex}
+            totalCount={filteredWords.length}
+            headerControls={
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button type="button" onClick={() => { setOnlyUnlearned((v) => !v); setCurrentIndex(0); setIsFlipped(false); }} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${onlyUnlearned ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                  <SvgIcon name="Filter" className="h-3.5 w-3.5" /><span className="hidden sm:inline">Chưa thuộc</span>
+                </button>
+                <button type="button" onClick={() => {
+                  if (!isShuffled) {
+                    setShuffledOrder(shuffleOrderIds((onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words).map((w) => w.id), currentWord?.id));
+                    setIsShuffled(true);
+                  } else setIsShuffled(false);
+                  setCurrentIndex(0); setIsFlipped(false);
+                }} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${isShuffled ? 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`} title={isShuffled ? 'Tắt trộn từ' : 'Trộn ngẫu nhiên thứ tự từ'}>
+                  <SvgIcon name="Shuffle" className="h-3.5 w-3.5" /><span>{isShuffled ? 'Đang trộn' : 'Trộn từ'}</span>
+                </button>
+                {isShuffled && (
+                  <button type="button" onClick={() => {
+                    setShuffledOrder(shuffleOrderIds((onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words).map((w) => w.id), currentWord?.id));
+                    setCurrentIndex(0); setIsFlipped(false);
+                  }} className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 dark:border-indigo-800 px-2 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300" title="Trộn lại thứ tự mới">
+                    <SvgIcon name="RotateCw" className="h-3.5 w-3.5" /><span>Trộn lại</span>
+                  </button>
+                )}
+                <button type="button" onClick={() => setAutoPlay((v) => !v)} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${autoPlay ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                  <SvgIcon name="Volume2" className="h-3.5 w-3.5" /><span className="hidden md:inline">Tự đọc</span>
+                </button>
+              </div>
+            }
+            bottomBar={
+              currentWord && (
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <button type="button" onClick={goPrev} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-semibold">
+                      <SvgIcon name="ChevronLeft" className="h-4 w-4" /><span className="hidden sm:inline">Trước</span>
+                    </button>
+                    <button type="button" onClick={() => setIsFlipped((v) => !v)} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-700">
+                      <SvgIcon name="RotateCw" className="h-4 w-4" /><span>Lật thẻ</span>
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {[
+                      { k: 'unlearned', s: '1.', l: 'Chưa thuộc', a: 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-900' },
+                      { k: 'learning', s: '2.', l: 'Đang nhớ', a: 'bg-amber-500 text-white border-amber-500' },
+                      { k: 'mastered', s: '3.', l: 'Đã thuộc', a: 'bg-emerald-600 text-white border-emerald-600' },
+                    ].map((b) => (
+                      <button key={b.k} type="button" onClick={() => handleSetStatus(b.k, true)} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-semibold ${currentWord.status === b.k ? b.a : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'}`}>
+                        <span className="hidden md:inline font-mono text-[10px] opacity-70">{b.s}</span><span>{b.l}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" onClick={goNext} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-semibold">
+                    <span className="hidden sm:inline">Tiếp</span><SvgIcon name="ChevronRight" className="h-4 w-4" />
+                  </button>
+                </div>
+              )
+            }
+          >
+            {audioWarning && <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-800">{audioWarning}</div>}
+            {words.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-3">
+                <p className="text-base font-bold">Bộ từ này chưa có từ vựng nào.</p>
+                <button type="button" onClick={onGoToImport} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Nhập từ vựng ngay</button>
+              </div>
+            ) : filteredWords.length === 0 ? (
+              <div className="rounded-3xl border border-emerald-200 bg-emerald-50/70 dark:bg-emerald-950/30 p-8 text-center space-y-3">
+                <p className="text-lg font-bold">Tuyệt vời! Bạn đã thuộc hết bộ từ này.</p>
+                <button type="button" onClick={() => setOnlyUnlearned(false)} className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Hiện lại tất cả {words.length} từ</button>
+              </div>
+            ) : (
+              <div className="perspective-1200 w-full">
+                <div className={`relative w-full h-[clamp(350px,56dvh,530px)] preserve-3d flashcard-transition ${isFlipped ? 'rotate-y-180' : ''}`}>
+                  <div onClick={() => setIsFlipped(true)} className={`absolute inset-0 backface-hidden flex flex-col justify-between rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-card cursor-pointer select-none ${isFlipped ? 'pointer-events-none' : 'pointer-events-auto'}`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${badge.cls}`}>{badge.label}</span>
+                        {currentWord.frequency > 0 && <span className="inline-flex gap-0.5 text-amber-400">{Array.from({ length: Math.min(3, currentWord.frequency) }).map((_, i) => <SvgIcon key={i} name="Star" className="h-3.5 w-3.5" filled />)}</span>}
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-slate-400"><SvgIcon name="RotateCw" className="h-3.5 w-3.5" />Chạm thẻ hoặc Space để lật</span>
+                    </div>
+                    <div className="my-auto flex flex-col items-center text-center">
+                      {currentWord.partOfSpeech && <span className="mb-3 rounded-full bg-indigo-50 dark:bg-indigo-950/70 px-3 py-1 text-xs font-bold uppercase text-indigo-700 dark:text-indigo-300">{currentWord.partOfSpeech}</span>}
+                      <h3 className="text-3xl sm:text-5xl font-extrabold tracking-tight">{currentWord.word}</h3>
+                      {currentWord.phonetic && <p className="mt-2.5 font-mono text-sm sm:text-lg text-slate-500 dark:text-slate-400">{currentWord.phonetic}</p>}
+                      <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+                        <AudioButton text={currentWord.word} accent={accent} rate={rate} label="Nghe phát âm" size="lg" variant="primary" onError={setAudioWarning} />
+                        {currentWord.examples?.[0]?.en && <AudioButton text={currentWord.examples[0].en} accent={accent} rate={rate} label="Nghe ví dụ" size="lg" variant="soft" onError={setAudioWarning} />}
+                      </div>
+                    </div>
+                    <div className="text-center text-xs text-slate-400">Mặt sau: Nghĩa · der. · Cụm từ · Ví dụ sách</div>
+                  </div>
+                  <div className={`absolute inset-0 backface-hidden rotate-y-180 flex flex-col rounded-3xl border border-indigo-200 dark:border-indigo-900/70 bg-white dark:bg-slate-900 shadow-card overflow-hidden ${isFlipped ? 'pointer-events-auto' : 'pointer-events-none'}`}>
+                    <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 bg-indigo-50/50 dark:bg-indigo-950/30 px-4 py-3 sm:px-6">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-lg sm:text-xl font-extrabold">{currentWord.word}</span>
+                        {currentWord.partOfSpeech && <span className="rounded-md bg-indigo-100 dark:bg-indigo-950 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">{currentWord.partOfSpeech}</span>}
+                        {currentWord.phonetic && <span className="font-mono text-xs text-slate-500">{currentWord.phonetic}</span>}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <AudioButton text={currentWord.word} accent={accent} rate={rate} label="Nghe" size="sm" onError={setAudioWarning} />
+                        <button type="button" onClick={() => setIsFlipped(false)} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold">
+                          <SvgIcon name="RotateCw" className="h-3.5 w-3.5" />Mặt trước
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-4">
+                      <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 px-4 py-3">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Nghĩa tiếng Việt</div>
+                        <p className="mt-1 text-lg sm:text-xl font-bold">{currentWord.meaning}</p>
+                      </div>
+                      <WordDetailPanel wordItem={currentWord} accent={accent} rate={rate} showHeader={false} onAudioError={setAudioWarning} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </PracticeFullscreenShell>
+        );
+      }
+
+      /* =========================================================
+       * 10. TYPING PRACTICE VIEW
+       * ========================================================= */
+      function TypingPracticeView({ deck, accent, rate, onUpdateWordStatus, onGoToImport }) {
+        const [direction, setDirection] = useState('en-to-vi');
+        const [onlyUnlearned, setOnlyUnlearned] = useState(false);
+        const [isShuffled, setIsShuffled] = useState(false);
+        const [shuffledOrder, setShuffledOrder] = useState([]);
+        const [autoPlayAudio, setAutoPlayAudio] = useState(false);
+        const [showContextExample, setShowContextExample] = useState(true);
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const [userInput, setUserInput] = useState('');
+        const [hintStep, setHintStep] = useState(0);
+        const [result, setResult] = useState(null);
+        const [stats, setStats] = useState({ correct: 0, total: 0 });
+        const [audioWarning, setAudioWarning] = useState('');
+        const inputRef = useRef(null);
+        const readyForNextRef = useRef(false);
+
+        const words = deck?.words || [];
+        const filteredWords = useMemo(() => {
+          const base = onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words;
+          if (!isShuffled) return base;
+          const map = new Map(base.map((w) => [w.id, w]));
+          const ordered = shuffledOrder.map((id) => map.get(id)).filter(Boolean);
+          const seen = new Set(ordered.map((w) => w.id));
+          base.forEach((w) => { if (!seen.has(w.id)) ordered.push(w); });
+          return ordered;
+        }, [words, onlyUnlearned, isShuffled, shuffledOrder]);
+
+        const resetCardState = useCallback(() => {
+          setUserInput(''); setHintStep(0); setResult(null); readyForNextRef.current = false; setAudioWarning('');
+        }, []);
+
+        useEffect(() => { setCurrentIndex(0); resetCardState(); setStats({ correct: 0, total: 0 }); }, [deck?.id, resetCardState]);
+        useEffect(() => { if (currentIndex >= filteredWords.length && filteredWords.length > 0) setCurrentIndex(filteredWords.length - 1); }, [filteredWords.length, currentIndex]);
+        useEffect(() => () => ttsService.stop(), []);
+
+        const currentWord = filteredWords[currentIndex] || null;
+        useEffect(() => { if (!result && currentWord) setTimeout(() => inputRef.current?.focus(), 40); }, [deck?.id, currentWord?.id, result, direction]);
+        useEffect(() => {
+          if (autoPlayAudio && direction === 'en-to-vi' && currentWord && !result) {
+            ttsService.speak(currentWord.word, { accent, rate, onError: setAudioWarning }).catch(() => {});
+          }
+        }, [autoPlayAudio, direction, deck?.id, currentWord?.id, accent, rate, result]);
+
+        const handleSubmit = (e) => {
+          e?.preventDefault();
+          if (!currentWord || result || !userInput.trim()) return;
+          const trimmed = userInput.trim();
+          const evaluation = direction === 'en-to-vi'
+            ? { ...matchVietnameseMeaning(trimmed, currentWord), userInput: trimmed, skipped: false }
+            : { ...matchEnglishWord(trimmed, currentWord.word), userInput: trimmed, skipped: false };
+          setResult(evaluation);
+          setStats((p) => ({ correct: p.correct + (evaluation.isCorrect ? 1 : 0), total: p.total + 1 }));
+          if (evaluation.isCorrect && currentWord.status === 'unlearned') onUpdateWordStatus(deck.id, currentWord.id, 'learning');
+          requestAnimationFrame(() => { readyForNextRef.current = true; });
+        };
+
+        const handleNext = useCallback(() => {
+          if (!filteredWords.length) return;
+          resetCardState();
+          setCurrentIndex((p) => (p < filteredWords.length - 1 ? p + 1 : 0));
+        }, [filteredWords.length, resetCardState]);
+
+        useKeyboardShortcuts({
+          Enter: (e) => { if (result && readyForNextRef.current) { e.preventDefault(); handleNext(); } },
+          r: () => { if (result && currentWord) ttsService.speak(currentWord.word, { accent, rate, onError: setAudioWarning }).catch(() => {}); },
+        }, { allowInInputKeys: ['Enter'] });
+
+        const hintString = currentWord && hintStep > 0 ? generateWordHint(currentWord.word, hintStep) : '';
+        const maskedExample = currentWord?.examples?.[0]?.en ? maskWordInSentence(currentWord.examples[0].en, currentWord.word) : '';
+        const diff = result && !result.isCorrect && direction === 'vi-to-en' && currentWord ? computeCharDiff(currentWord.word, result.userInput || '') : null;
+
+        return (
+          <PracticeFullscreenShell
+            title="Luyện gõ"
+            modeBadge={direction === 'en-to-vi' ? 'Anh → Việt' : 'Việt → Anh'}
+            currentIndex={currentIndex}
+            totalCount={filteredWords.length}
+            headerControls={
+              <div className="flex flex-wrap items-center gap-1.5">
+                <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5">
+                  <button type="button" onClick={() => { setDirection('en-to-vi'); resetCardState(); }} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${direction === 'en-to-vi' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}`}>Anh → Việt</button>
+                  <button type="button" onClick={() => { setDirection('vi-to-en'); resetCardState(); }} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${direction === 'vi-to-en' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}`}>Việt → Anh</button>
+                </div>
+                {direction === 'en-to-vi' && (
+                  <button type="button" onClick={() => setAutoPlayAudio((v) => !v)} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${autoPlayAudio ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-700'}`} title="Tự động đọc"><SvgIcon name="Volume2" className="h-3.5 w-3.5" /></button>
+                )}
+                <button type="button" onClick={() => { setOnlyUnlearned((v) => !v); setCurrentIndex(0); resetCardState(); }} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${onlyUnlearned ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700'}`}><SvgIcon name="Filter" className="h-3.5 w-3.5" /></button>
+                <button type="button" onClick={() => {
+                  if (!isShuffled) {
+                    setShuffledOrder(shuffleOrderIds((onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words).map((w) => w.id), currentWord?.id));
+                    setIsShuffled(true);
+                  } else setIsShuffled(false);
+                  setCurrentIndex(0); resetCardState();
+                }} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${isShuffled ? 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700'}`} title="Trộn từ"><SvgIcon name="Shuffle" className="h-3.5 w-3.5" /><span>{isShuffled ? 'Đang trộn' : 'Trộn từ'}</span></button>
+                {isShuffled && (
+                  <button type="button" onClick={() => {
+                    setShuffledOrder(shuffleOrderIds((onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words).map((w) => w.id), currentWord?.id));
+                    setCurrentIndex(0); resetCardState();
+                  }} className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 dark:border-indigo-800 px-2 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300" title="Trộn lại"><SvgIcon name="RotateCw" className="h-3.5 w-3.5" /><span>Trộn lại</span></button>
+                )}
+                {stats.total > 0 && <span className="hidden lg:inline-flex rounded-xl bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">Đúng {stats.correct}/{stats.total}</span>}
+              </div>
+            }
+            bottomBar={
+              currentWord && (
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  {!result ? (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <button type="button" onClick={() => { setResult({ isCorrect: false, userInput: userInput.trim(), skipped: true }); setStats((p) => ({ ...p, total: p.total + 1 })); requestAnimationFrame(() => { readyForNextRef.current = true; }); }} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+                          <SvgIcon name="SkipForward" className="h-4 w-4" />Bỏ qua
+                        </button>
+                        {direction === 'vi-to-en' && (
+                          <button type="button" onClick={() => { setHintStep((p) => p + 1); inputRef.current?.focus(); }} className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300">
+                            <SvgIcon name="Lightbulb" className="h-4 w-4" />Gợi ý chữ cái
+                          </button>
+                        )}
+                      </div>
+                      <button type="button" onClick={handleSubmit} disabled={!userInput.trim()} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-45">
+                        <SvgIcon name="Check" className="h-4 w-4" />Kiểm tra
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <AudioButton text={currentWord.word} accent={accent} rate={rate} label="Nghe lại (R)" size="md" onError={setAudioWarning} />
+                        <button type="button" onClick={() => {
+                          onUpdateWordStatus(deck.id, currentWord.id, 'mastered');
+                          if (onlyUnlearned) { resetCardState(); setCurrentIndex((p) => (p >= filteredWords.length - 1 ? 0 : p)); }
+                        }} className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300">
+                          <SvgIcon name="CheckCircle2" className="h-4 w-4" />{currentWord.status === 'mastered' ? 'Đã thuộc' : 'Đánh dấu Đã thuộc'}
+                        </button>
+                      </div>
+                      <button type="button" onClick={handleNext} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-700">
+                        Từ tiếp theo<SvgIcon name="ArrowRight" className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
+              )
+            }
+          >
+            {audioWarning && <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-800">{audioWarning}</div>}
+            {!currentWord ? (
+              <div className="rounded-3xl border border-dashed border-slate-300 p-8 text-center space-y-3">
+                <p className="font-bold">Không còn từ nào phù hợp bộ lọc hiện tại.</p>
+                <button type="button" onClick={() => { setOnlyUnlearned(false); if (!words.length) onGoToImport(); }} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">{words.length ? 'Hiện tất cả từ' : 'Nhập từ mới'}</button>
+              </div>
+            ) : (
+              <div className="space-y-5">
+                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-soft space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-semibold">
+                      <SvgIcon name="ArrowLeftRight" className="h-3.5 w-3.5" />
+                      {direction === 'en-to-vi' ? 'Nhìn từ tiếng Anh → Gõ nghĩa tiếng Việt' : 'Nhìn nghĩa tiếng Việt → Gõ từ tiếng Anh'}
+                    </span>
+                    {direction === 'vi-to-en' && currentWord.examples?.[0]?.en && (
+                      <button type="button" onClick={() => setShowContextExample((v) => !v)} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                        <SvgIcon name={showContextExample ? 'EyeOff' : 'Eye'} className="h-3.5 w-3.5" />
+                        {showContextExample ? 'Ẩn câu ví dụ' : 'Hiện câu ví dụ ẩn từ'}
+                      </button>
+                    )}
+                  </div>
+                  {direction === 'en-to-vi' ? (
+                    <div className="space-y-2 text-center py-2">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        <h3 className="text-3xl sm:text-4xl font-extrabold">{currentWord.word}</h3>
+                        {currentWord.partOfSpeech && <span className="rounded-md bg-indigo-100 dark:bg-indigo-950 px-2 py-0.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">{currentWord.partOfSpeech}</span>}
+                      </div>
+                      {currentWord.phonetic && <p className="font-mono text-sm text-slate-500">{currentWord.phonetic}</p>}
+                      <div className="pt-1 flex justify-center"><AudioButton text={currentWord.word} accent={accent} rate={rate} label="Phát âm" size="sm" onError={setAudioWarning} /></div>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 text-center py-2">
+                      {currentWord.partOfSpeech && <span className="inline-flex rounded-full bg-indigo-100 dark:bg-indigo-950 px-3 py-0.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">{currentWord.partOfSpeech}</span>}
+                      <h3 className="text-2xl sm:text-3xl font-extrabold">{currentWord.meaning}</h3>
+                      {showContextExample && maskedExample && (
+                        <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 px-4 py-2.5 text-xs sm:text-sm">
+                          <span className="font-semibold text-indigo-600 dark:text-indigo-400 mr-1.5">Ngữ cảnh sách:</span><span className="italic">{maskedExample}</span>
+                        </div>
+                      )}
+                      {hintString && !result && <div className="inline-block rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 px-4 py-2 font-mono text-base sm:text-lg font-bold tracking-widest text-amber-800 dark:text-amber-300">{hintString}</div>}
+                    </div>
+                  )}
+                  <form onSubmit={handleSubmit} className="max-w-xl mx-auto">
+                    <input
+                      ref={inputRef}
+                      type="text"
+                      disabled={Boolean(result)}
+                      value={userInput}
+                      onChange={(e) => setUserInput(e.target.value)}
+                      autoComplete="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      placeholder={direction === 'en-to-vi' ? 'Nhập nghĩa tiếng Việt (VD: cấm, ngăn cấm)...' : 'Nhập từ tiếng Anh chính xác...'}
+                      className="w-full rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3.5 text-center text-base sm:text-lg font-semibold focus:border-indigo-500 focus:outline-none disabled:opacity-65"
+                    />
+                  </form>
+                </div>
+
+                {result && (
+                  <div className="space-y-4">
+                    <div className={`rounded-2xl border p-4 ${result.isCorrect ? 'border-emerald-200 bg-emerald-50/80 dark:border-emerald-800/70 dark:bg-emerald-950/35' : 'border-rose-200 bg-rose-50/80 dark:border-rose-800/70 dark:bg-rose-950/35'}`}>
+                      <div className="flex items-start gap-3">
+                        <SvgIcon name={result.isCorrect ? 'CheckCircle2' : 'XCircle'} className={`h-6 w-6 shrink-0 mt-0.5 ${result.isCorrect ? 'text-emerald-600' : 'text-rose-600'}`} />
+                        <div className="flex-1 space-y-2">
+                          <h4 className="text-base font-extrabold">{result.skipped ? 'Đã bỏ qua — Xem lại đáp án' : result.isCorrect ? 'Chính xác!' : 'Chưa chính xác'}</h4>
+                          {!result.isCorrect && direction === 'en-to-vi' && currentWord.acceptedViMeanings?.length > 0 && (
+                            <p className="text-xs sm:text-sm">Các nghĩa được chấp nhận: <strong>{currentWord.acceptedViMeanings.slice(0, 6).join(' · ')}</strong></p>
+                          )}
+                          {diff && (
+                            <div className="flex flex-wrap gap-1 font-mono text-sm font-bold">
+                              {diff.userTokens.map((tk, i) => (
+                                <span key={i} className={`rounded px-1 py-0.5 ${tk.status === 'match' ? 'bg-emerald-100 text-emerald-800' : tk.status === 'extra' ? 'bg-rose-100 text-rose-700 line-through' : 'bg-amber-100 text-amber-800 underline'}`}>{tk.char === ' ' ? '␣' : tk.char}</span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <WordDetailPanel wordItem={currentWord} accent={accent} rate={rate} showHeader={true} onAudioError={setAudioWarning} />
+                  </div>
+                )}
+              </div>
+            )}
+          </PracticeFullscreenShell>
+        );
+      }
+
+      /* =========================================================
+       * 11. LISTENING VIEW
+       * ========================================================= */
+      function ListeningView({ deck, accent, onChangeAccent, rate, onChangeRate, onUpdateWordStatus, onGoToImport }) {
+        const [exerciseMode, setExerciseMode] = useState('dictation');
+        const [mcqOptionType, setMcqOptionType] = useState('vi');
+        const [listenTarget, setListenTarget] = useState('word');
+        const [onlyUnlearned, setOnlyUnlearned] = useState(false);
+        const [isShuffled, setIsShuffled] = useState(false);
+        const [shuffledOrder, setShuffledOrder] = useState([]);
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const [questionSeed, setQuestionSeed] = useState(0);
+        const [userInput, setUserInput] = useState('');
+        const [selectedChoiceId, setSelectedChoiceId] = useState(null);
+        const [result, setResult] = useState(null);
+        const [isSpeaking, setIsSpeaking] = useState(false);
+        const [audioWarning, setAudioWarning] = useState('');
+        const [stats, setStats] = useState({ correct: 0, total: 0 });
+        const inputRef = useRef(null);
+        const readyForNextRef = useRef(false);
+
+        const words = deck?.words || [];
+        const filteredWords = useMemo(() => {
+          const base = onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words;
+          if (!isShuffled) return base;
+          const map = new Map(base.map((w) => [w.id, w]));
+          const ordered = shuffledOrder.map((id) => map.get(id)).filter(Boolean);
+          const seen = new Set(ordered.map((w) => w.id));
+          base.forEach((w) => { if (!seen.has(w.id)) ordered.push(w); });
+          return ordered;
+        }, [words, onlyUnlearned, isShuffled, shuffledOrder]);
+
+        const resetQ = useCallback(() => {
+          setUserInput(''); setSelectedChoiceId(null); setResult(null); readyForNextRef.current = false; setAudioWarning('');
+        }, []);
+
+        useEffect(() => { setCurrentIndex(0); resetQ(); setStats({ correct: 0, total: 0 }); }, [deck?.id, resetQ]);
+        useEffect(() => { if (currentIndex >= filteredWords.length && filteredWords.length > 0) setCurrentIndex(filteredWords.length - 1); }, [filteredWords.length, currentIndex]);
+        useEffect(() => () => ttsService.stop(), []);
+
+        const currentWord = filteredWords[currentIndex] || null;
+        const firstEx = currentWord?.examples?.[0] || null;
+
+        const playAudio = useCallback((targetOverride = null) => {
+          if (!currentWord) return;
+          const effTarget = targetOverride || listenTarget;
+          const textToSpeak = effTarget === 'example' && firstEx?.en ? firstEx.en : currentWord.word;
+          if (!textToSpeak) return;
+          setAudioWarning('');
+          ttsService.speak(textToSpeak, {
+            accent, rate,
+            onStart: () => setIsSpeaking(true),
+            onEnd: () => setIsSpeaking(false),
+            onError: (m) => { setIsSpeaking(false); setAudioWarning(m); },
+          }).catch(() => setIsSpeaking(false));
+        }, [currentWord, firstEx?.en, listenTarget, accent, rate]);
+
+        useEffect(() => {
+          if (!currentWord || result) return;
+          playAudio();
+          if (exerciseMode === 'dictation') setTimeout(() => inputRef.current?.focus(), 60);
+        }, [deck?.id, currentIndex, currentWord?.id, questionSeed, exerciseMode]);
+
+        const mcqChoices = useMemo(() => {
+          if (!currentWord) return [];
+          const curKey = String(currentWord.word || '').toLowerCase().trim();
+          const pool = new Map();
+          [...words, ...sampleVocab].forEach((w) => {
+            const k = String(w.word || '').toLowerCase().trim();
+            if (w.id !== currentWord.id && k && k !== curKey && w.meaning) pool.set(k, w);
+          });
+          const arr = Array.from(pool.values());
+          for (let i = arr.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+          const opts = [currentWord, ...arr.slice(0, 3)];
+          for (let i = opts.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+          return opts;
+        }, [currentWord?.id, currentWord?.word, questionSeed, words.length]);
+
+        const handleSelectChoice = useCallback((choice) => {
+          if (!currentWord || result || !choice) return;
+          const isCorrect = choice.id === currentWord.id || choice.word === currentWord.word;
+          setSelectedChoiceId(choice.id);
+          setResult({ isCorrect, skipped: false });
+          setStats((p) => ({ correct: p.correct + (isCorrect ? 1 : 0), total: p.total + 1 }));
+          if (isCorrect && currentWord.status === 'unlearned') onUpdateWordStatus(deck.id, currentWord.id, 'learning');
+          requestAnimationFrame(() => { readyForNextRef.current = true; });
+        }, [currentWord, result, deck?.id, onUpdateWordStatus]);
+
+        const handleNext = useCallback(() => {
+          if (!filteredWords.length) return;
+          resetQ();
+          setQuestionSeed((s) => s + 1);
+          setCurrentIndex((p) => (p < filteredWords.length - 1 ? p + 1 : 0));
+        }, [filteredWords.length, resetQ]);
+
+        useKeyboardShortcuts({
+          r: () => playAudio(),
+          Enter: (e) => { if (result && readyForNextRef.current) { e.preventDefault(); handleNext(); } },
+          1: () => { if (exerciseMode === 'mcq' && !result && mcqChoices[0]) handleSelectChoice(mcqChoices[0]); },
+          2: () => { if (exerciseMode === 'mcq' && !result && mcqChoices[1]) handleSelectChoice(mcqChoices[1]); },
+          3: () => { if (exerciseMode === 'mcq' && !result && mcqChoices[2]) handleSelectChoice(mcqChoices[2]); },
+          4: () => { if (exerciseMode === 'mcq' && !result && mcqChoices[3]) handleSelectChoice(mcqChoices[3]); },
+        }, { allowInInputKeys: ['Enter'] });
+
+        const diff = exerciseMode === 'dictation' && result && !result.isCorrect && currentWord ? computeCharDiff(currentWord.word, result.userInput || '') : null;
+
+        return (
+          <PracticeFullscreenShell
+            title="Luyện nghe"
+            modeBadge={exerciseMode === 'dictation' ? 'Dictation' : 'Trắc nghiệm'}
+            currentIndex={currentIndex}
+            totalCount={filteredWords.length}
+            headerControls={
+              <div className="flex flex-wrap items-center gap-1.5">
+                <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5">
+                  <button type="button" onClick={() => { setExerciseMode('dictation'); resetQ(); }} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${exerciseMode === 'dictation' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}`}>Nghe & Gõ</button>
+                  <button type="button" onClick={() => { setExerciseMode('mcq'); resetQ(); }} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${exerciseMode === 'mcq' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}`}>Trắc nghiệm</button>
+                </div>
+                {exerciseMode === 'mcq' && (
+                  <button type="button" onClick={() => setMcqOptionType((t) => (t === 'vi' ? 'en' : 'vi'))} className="rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-semibold">Đáp án: {mcqOptionType === 'vi' ? 'Nghĩa Việt' : 'Từ Anh'}</button>
+                )}
+                <button type="button" onClick={() => { setOnlyUnlearned((v) => !v); setCurrentIndex(0); resetQ(); }} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${onlyUnlearned ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700'}`} title="Chỉ nghe từ chưa thuộc"><SvgIcon name="Filter" className="h-3.5 w-3.5" /></button>
+                <button type="button" onClick={() => {
+                  if (!isShuffled) {
+                    setShuffledOrder(shuffleOrderIds((onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words).map((w) => w.id), currentWord?.id));
+                    setIsShuffled(true);
+                  } else setIsShuffled(false);
+                  setCurrentIndex(0); setQuestionSeed((s) => s + 1); resetQ();
+                }} className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${isShuffled ? 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700'}`} title="Trộn từ"><SvgIcon name="Shuffle" className="h-3.5 w-3.5" /><span>{isShuffled ? 'Đang trộn' : 'Trộn từ'}</span></button>
+                {isShuffled && (
+                  <button type="button" onClick={() => {
+                    setShuffledOrder(shuffleOrderIds((onlyUnlearned ? words.filter((w) => w.status !== 'mastered') : words).map((w) => w.id), currentWord?.id));
+                    setCurrentIndex(0); setQuestionSeed((s) => s + 1); resetQ();
+                  }} className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 dark:border-indigo-800 px-2 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300" title="Trộn lại"><SvgIcon name="RotateCw" className="h-3.5 w-3.5" /><span>Trộn lại</span></button>
+                )}
+                {stats.total > 0 && <span className="hidden lg:inline-flex rounded-xl bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">Đúng {stats.correct}/{stats.total}</span>}
+              </div>
+            }
+            bottomBar={
+              currentWord && (
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  {!result ? (
+                    <>
+                      <button type="button" onClick={() => { setResult({ isCorrect: false, userInput: userInput.trim(), skipped: true }); setStats((p) => ({ ...p, total: p.total + 1 })); requestAnimationFrame(() => { readyForNextRef.current = true; }); }} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+                        <SvgIcon name="SkipForward" className="h-4 w-4" />Bỏ qua
+                      </button>
+                      {exerciseMode === 'dictation' && (
+                        <button type="button" onClick={() => {
+                          const trimmed = userInput.trim(); if (!trimmed) return;
+                          const m = matchEnglishWord(trimmed, currentWord.word);
+                          setResult({ ...m, userInput: trimmed, skipped: false });
+                          setStats((p) => ({ correct: p.correct + (m.isCorrect ? 1 : 0), total: p.total + 1 }));
+                          if (m.isCorrect && currentWord.status === 'unlearned') onUpdateWordStatus(deck.id, currentWord.id, 'learning');
+                          requestAnimationFrame(() => { readyForNextRef.current = true; });
+                        }} disabled={!userInput.trim()} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs sm:text-sm font-semibold text-white disabled:opacity-45">
+                          <SvgIcon name="Check" className="h-4 w-4" />Kiểm tra
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <button type="button" onClick={() => {
+                        onUpdateWordStatus(deck.id, currentWord.id, 'mastered');
+                        if (onlyUnlearned) { resetQ(); setQuestionSeed((s) => s + 1); setCurrentIndex((p) => (p >= filteredWords.length - 1 ? 0 : p)); }
+                      }} className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300">
+                        <SvgIcon name="CheckCircle2" className="h-4 w-4" />{currentWord.status === 'mastered' ? 'Đã thuộc' : 'Đánh dấu Đã thuộc'}
+                      </button>
+                      <button type="button" onClick={handleNext} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-indigo-700">
+                        Từ tiếp theo<SvgIcon name="ArrowRight" className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
+              )
+            }
+          >
+            {audioWarning && <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-800">{audioWarning}</div>}
+            {!currentWord ? (
+              <div className="rounded-3xl border border-dashed border-slate-300 p-8 text-center space-y-3">
+                <p className="font-bold">Bộ từ trống.</p>
+                <button type="button" onClick={onGoToImport} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Nhập từ mới</button>
+              </div>
+            ) : (
+              <div className="space-y-5">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-3.5 sm:p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-slate-500">Giọng:</span>
+                      <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+                        {[{ c: 'en-US', l: 'US (Anh-Mỹ)' }, { c: 'en-GB', l: 'UK (Anh-Anh)' }].map((x) => (
+                          <button key={x.c} type="button" onClick={() => onChangeAccent(x.c)} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${accent === x.c ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}>{x.l}</button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs font-semibold text-slate-500">Tốc độ:</span>
+                      <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+                        {[0.7, 0.85, 1.0, 1.2].map((s) => (
+                          <button key={s} type="button" onClick={() => onChangeRate(s)} className={`rounded-lg px-2 py-1 text-xs font-mono font-bold ${Math.abs(rate - s) < 0.01 ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}>{s}x</button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-700/70">
+                    <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+                      <button type="button" onClick={() => { setListenTarget('word'); playAudio('word'); }} className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${listenTarget === 'word' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300'}`}>Từ đơn</button>
+                      <button type="button" onClick={() => { setListenTarget('example'); playAudio('example'); }} className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${listenTarget === 'example' ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-600 dark:text-slate-300'}`}>Câu ví dụ sách</button>
+                    </div>
+                    <button type="button" onClick={() => playAudio()} className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm">
+                      <SvgIcon name="Volume2" className="h-4 w-4" />
+                      <span>{isSpeaking ? 'Đang phát...' : 'Nghe lại (R)'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-soft space-y-5">
+                  <div className="text-center space-y-2">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">
+                      <SvgIcon name="Headphones" className="h-6 w-6" />
+                    </div>
+                    <p className="text-sm font-semibold">
+                      {exerciseMode === 'dictation' ? 'Nghe phát âm và gõ lại chính xác từ tiếng Anh' : 'Nghe phát âm và chọn đáp án đúng (1–4)'}
+                    </p>
+                    {exerciseMode === 'dictation' && listenTarget === 'example' && firstEx?.en && (
+                      <p className="rounded-xl bg-slate-50 dark:bg-slate-800/60 px-4 py-2.5 text-sm italic">{result ? firstEx.en : maskWordInSentence(firstEx.en, currentWord.word)}</p>
+                    )}
+                  </div>
+
+                  {exerciseMode === 'dictation' ? (
+                    <form onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!result && userInput.trim()) {
+                        const m = matchEnglishWord(userInput.trim(), currentWord.word);
+                        setResult({ ...m, userInput: userInput.trim(), skipped: false });
+                        setStats((p) => ({ correct: p.correct + (m.isCorrect ? 1 : 0), total: p.total + 1 }));
+                        if (m.isCorrect && currentWord.status === 'unlearned') onUpdateWordStatus(deck.id, currentWord.id, 'learning');
+                        requestAnimationFrame(() => { readyForNextRef.current = true; });
+                      }
+                    }} className="max-w-xl mx-auto">
+                      <input ref={inputRef} type="text" disabled={Boolean(result)} value={userInput} onChange={(e) => setUserInput(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="Gõ từ tiếng Anh bạn nghe được..." className="w-full rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3.5 text-center text-lg font-bold focus:border-indigo-500 focus:outline-none disabled:opacity-65" />
+                    </form>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {mcqChoices.map((ch, idx) => {
+                        const isRight = ch.id === currentWord.id || ch.word === currentWord.word;
+                        const isSel = selectedChoiceId === ch.id;
+                        let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 hover:border-indigo-400';
+                        if (result) {
+                          if (isRight) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50';
+                          else if (isSel) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50';
+                          else cls = 'border-slate-200/70 opacity-55';
+                        }
+                        return (
+                          <button key={idx} type="button" disabled={Boolean(result)} onClick={() => handleSelectChoice(ch)} className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left ${cls}`}>
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold">{idx + 1}</span>
+                            <div className="text-sm sm:text-base font-bold">{mcqOptionType === 'vi' ? (ch.meaning || '(Chưa có nghĩa)') : ch.word}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {result && (
+                  <div className="space-y-4">
+                    <div className={`rounded-2xl border p-4 ${result.isCorrect ? 'border-emerald-200 bg-emerald-50/80 dark:bg-emerald-950/35' : 'border-rose-200 bg-rose-50/80 dark:bg-rose-950/35'}`}>
+                      <div className="flex items-start gap-3">
+                        <SvgIcon name={result.isCorrect ? 'CheckCircle2' : 'XCircle'} className={`h-6 w-6 shrink-0 mt-0.5 ${result.isCorrect ? 'text-emerald-600' : 'text-rose-600'}`} />
+                        <div className="flex-1 space-y-2">
+                          <h4 className="text-base font-extrabold">{result.skipped ? 'Đã bỏ qua' : result.isCorrect ? 'Nghe chính xác!' : 'Chưa đúng — Xem transcript bên dưới'}</h4>
+                          {diff && (
+                            <div className="flex flex-wrap gap-1 font-mono text-sm font-bold">
+                              {diff.userTokens.map((tk, i) => (
+                                <span key={i} className={`rounded px-1 py-0.5 ${tk.status === 'match' ? 'bg-emerald-100 text-emerald-800' : tk.status === 'extra' ? 'bg-rose-100 text-rose-700 line-through' : 'bg-amber-100 text-amber-800 underline'}`}>{tk.char === ' ' ? '␣' : tk.char}</span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <WordDetailPanel wordItem={currentWord} accent={accent} rate={rate} showHeader={true} onAudioError={setAudioWarning} />
+                  </div>
+                )}
+              </div>
+            )}
+          </PracticeFullscreenShell>
+        );
+      }
+
+      /* =========================================================
+       * 12. PDF UPLOADER & EDITOR
+       * ========================================================= */
+      const SAMPLE_PASTE_TEXT = `1. prohibit (v.) /prəˈhɪb.ɪt/ cấm, ngăn cấm (theo luật hoặc quy định)\nDer: prohibition (n): sự ngăn cấm, lệnh cấm; prohibitive (adj): mang tính cấm đoán\nCollocations: prohibit sb from doing sth: cấm ai đó làm việc gì; strictly prohibit: nghiêm cấm\nEx: The law strictly prohibits smoking in public buildings. -> Luật pháp nghiêm cấm hút thuốc trong các tòa nhà công cộng.\n\n2. comply (v.) /kəmˈplaɪ/ tuân thủ, tuân theo\nDer: compliance (n): sự tuân thủ; compliant (adj): tuân thủ\nCollocations: comply with regulations: tuân thủ quy định\nEx: All employees must comply with safety rules. -> Mọi nhân viên phải tuân thủ quy tắc an toàn.`;
+
+      function PdfUploader({ decks, onSaveDeck, onImportHackersDeck, onSwitchToPractice }) {
+        const fileRef = useRef(null);
+        const [tab, setTab] = useState('pdf');
+        const [file, setFile] = useState(null);
+        const [pdfMeta, setPdfMeta] = useState(null);
+        const [startPage, setStartPage] = useState(1);
+        const [endPage, setEndPage] = useState(5);
+        const [parserMode, setParserMode] = useState('offline');
+        const [aiProvider, setAiProvider] = useState('gemini');
+        const [aiModel, setAiModel] = useState('gemini-2.5-flash');
+        const [apiKey, setApiKey] = useState('');
+        const [rawText, setRawText] = useState('');
+        const [progress, setProgress] = useState(null);
+        const [errorMsg, setErrorMsg] = useState('');
+        const [scannedWarning, setScannedWarning] = useState(null);
+        const [parsedWords, setParsedWords] = useState(null);
+        const [deckName, setDeckName] = useState('Bộ từ mới');
+        const [saveMode, setSaveMode] = useState('new');
+        const [targetDeckId, setTargetDeckId] = useState(decks[0]?.id || '');
+        const [expandedIdx, setExpandedIdx] = useState(null);
+        const [isDragging, setIsDragging] = useState(false);
+        const [manifest, setManifest] = useState(null);
+
+        useEffect(() => { fetchHackersManifest().then((m) => { if (m) setManifest(m); }); }, []);
+
+        const onPdfPick = async (f) => {
+          if (!f) return;
+          setErrorMsg(''); setScannedWarning(null); setFile(f);
+          try {
+            const meta = await inspectPdfFile(f);
+            setPdfMeta(meta); setStartPage(1); setEndPage(Math.min(meta.numPages, 10));
+            setDeckName(meta.title || f.name.replace(/\.pdf$/i, ''));
+          } catch (err) { setErrorMsg(err.message); setFile(null); setPdfMeta(null); }
+        };
+
+        const runExtract = async (forceVision = false) => {
+          if (!file || !pdfMeta) return;
+          setErrorMsg(''); setScannedWarning(null); setProgress('Đang xử lý PDF...');
+          try {
+            if (forceVision) {
+              const r = await renderPdfPagesToImages(file, { startPage, endPage, maxPages: 8 });
+              const words = await parseVocabWithAI({ images: r.images, provider: aiProvider, apiKey, model: aiModel });
+              if (!words.length) throw new Error('AI không tìm thấy từ vựng nào.');
+              setParsedWords(words);
+            } else {
+              const res = await extractPdfTextRange(file, { startPage, endPage });
+              if (res.isLikelyScanned) {
+                setScannedWarning({ startPage: res.startPage, endPage: res.endPage });
+                return;
+              }
+              const words = parserMode === 'ai'
+                ? await parseVocabWithAI({ pages: res.pages, provider: aiProvider, apiKey, model: aiModel })
+                : parseVocabOffline(res.pages);
+              if (!words.length) throw new Error('Không tự nhận diện được từ vựng theo mẫu. Hãy thử AI Parser hoặc dán text.');
+              setParsedWords(words);
+            }
+          } catch (err) { setErrorMsg(err.message); } finally { setProgress(null); }
+        };
+
+        if (parsedWords) {
+          return (
+            <div className="max-w-4xl mx-auto space-y-4 pb-8">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <button type="button" onClick={() => setParsedWords(null)} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold"><SvgIcon name="ArrowLeft" className="h-4 w-4" />Quay lại</button>
+                    <span className="text-sm font-extrabold">Xem trước & Chỉnh sửa ({parsedWords.length} từ)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button type="button" onClick={() => { setParsedWords((p) => [{ id: createId('vocab'), word: '', phonetic: '', partOfSpeech: 'n.', meaning: '', acceptedViMeanings: [], derivatives: [], collocations: [], examples: [], note: '', status: 'unlearned' }, ...p]); setExpandedIdx(0); }} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-semibold"><SvgIcon name="Plus" className="h-4 w-4" />Thêm từ</button>
+                    <button type="button" onClick={() => {
+                      const cleaned = parsedWords.filter((w) => normalizeWhitespace(w.word)).map((w) => ({
+                        ...w,
+                        word: normalizeWhitespace(w.word),
+                        meaning: normalizeWhitespace(w.meaning),
+                        acceptedViMeanings: buildViCandidates(w),
+                      }));
+                      if (!cleaned.length) { setErrorMsg('Cần ít nhất 1 từ hợp lệ.'); return; }
+                      onSaveDeck({ mode: saveMode, deckName, targetDeckId, words: cleaned });
+                      setParsedWords(null); onSwitchToPractice();
+                    }} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white">
+                      <SvgIcon name="Save" className="h-4 w-4" />Lưu {parsedWords.length} từ vào Bộ từ
+                    </button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <select value={saveMode} onChange={(e) => setSaveMode(e.target.value)} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm">
+                    <option value="new">Tạo bộ từ mới</option>
+                    {decks.length > 0 && <option value="merge">Gộp vào bộ từ hiện có</option>}
+                  </select>
+                  {saveMode === 'new' ? (
+                    <input type="text" value={deckName} onChange={(e) => setDeckName(e.target.value)} placeholder="Tên bộ từ mới..." className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm font-bold" />
+                  ) : (
+                    <select value={targetDeckId} onChange={(e) => setTargetDeckId(e.target.value)} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm">
+                      {decks.map((d) => <option key={d.id} value={d.id}>{d.name} ({d.words.length} từ)</option>)}
+                    </select>
+                  )}
+                </div>
+              </div>
+
+              {parsedWords.map((w, idx) => {
+                const isExp = expandedIdx === idx;
+                return (
+                  <div key={idx} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+                    <div className="p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                      <input value={w.word} onChange={(e) => setParsedWords((p) => p.map((x, i) => i === idx ? { ...x, word: e.target.value } : x))} placeholder="Từ" className="sm:col-span-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-sm font-bold" />
+                      <input value={w.phonetic} onChange={(e) => setParsedWords((p) => p.map((x, i) => i === idx ? { ...x, phonetic: e.target.value } : x))} placeholder="IPA" className="sm:col-span-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-mono" />
+                      <input value={w.partOfSpeech} onChange={(e) => setParsedWords((p) => p.map((x, i) => i === idx ? { ...x, partOfSpeech: e.target.value } : x))} placeholder="Loại từ" className="sm:col-span-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2 py-1.5 text-xs" />
+                      <input value={w.meaning} onChange={(e) => setParsedWords((p) => p.map((x, i) => i === idx ? { ...x, meaning: e.target.value, acceptedViMeanings: buildViCandidates({ meaning: e.target.value }) } : x))} placeholder="Nghĩa tiếng Việt" className="sm:col-span-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-sm" />
+                      <div className="sm:col-span-2 flex justify-end gap-1">
+                        <button type="button" onClick={() => setExpandedIdx(isExp ? null : idx)} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-semibold">
+                          <SvgIcon name={isExp ? 'ChevronUp' : 'ChevronDown'} className="h-3.5 w-3.5" />Chi tiết
+                        </button>
+                        <button type="button" onClick={() => setParsedWords((p) => p.filter((_, i) => i !== idx))} className="rounded-lg p-1.5 text-slate-400 hover:text-rose-600"><SvgIcon name="Trash2" className="h-4 w-4" /></button>
+                      </div>
+                    </div>
+                    {isExp && (
+                      <div className="border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-4 space-y-3 text-xs">
+                        <div>
+                          <label className="block font-semibold mb-1">Các nghĩa chấp nhận khi Luyện gõ (cách nhau dấu phẩy)</label>
+                          <input value={(w.acceptedViMeanings || []).join(', ')} onChange={(e) => setParsedWords((p) => p.map((x, i) => i === idx ? { ...x, acceptedViMeanings: e.target.value.split(',').map((s) => s.trim()) } : x))} className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <div className="font-bold text-violet-700 dark:text-violet-400 mb-1">Từ phái sinh (der.: {w.derivatives?.length || 0})</div>
+                            {(w.derivatives || []).map((d, di) => (
+                              <div key={di} className="mb-1 text-slate-700 dark:text-slate-300">• <strong>{d.word}</strong> ({d.partOfSpeech}): {d.meaning}</div>
+                            ))}
+                            <button type="button" onClick={() => {
+                              const raw = window.prompt('Nhập der. (VD: prohibition (n): sự ngăn cấm):');
+                              if (raw) { const p = parseDerivativeEntry(raw); if (p) setParsedWords((prev) => prev.map((x, i) => i === idx ? { ...x, derivatives: [...(x.derivatives || []), p] } : x)); }
+                            }} className="text-indigo-600 font-semibold hover:underline">+ Thêm der.</button>
+                          </div>
+                          <div>
+                            <div className="font-bold text-sky-700 dark:text-sky-400 mb-1">Cụm từ đi kèm ({w.collocations?.length || 0})</div>
+                            {(w.collocations || []).map((c, ci) => (
+                              <div key={ci} className="mb-1 text-slate-700 dark:text-slate-300">• <strong>{c.phrase}</strong>{c.meaning ? ` — ${c.meaning}` : ''}</div>
+                            ))}
+                            <button type="button" onClick={() => {
+                              const raw = window.prompt('Nhập cụm từ (VD: strictly prohibit: nghiêm cấm):');
+                              if (raw) { const p = parseCollocationEntry(raw); if (p) setParsedWords((prev) => prev.map((x, i) => i === idx ? { ...x, collocations: [...(x.collocations || []), p] } : x)); }
+                            }} className="text-indigo-600 font-semibold hover:underline">+ Thêm cụm từ</button>
+                          </div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-indigo-700 dark:text-indigo-400 mb-1">Ví dụ trong sách ({w.examples?.length || 0})</div>
+                          {(w.examples || []).map((ex, ei) => (
+                            <div key={ei} className="mb-1 text-slate-700 dark:text-slate-300">• {ex.en} {ex.vi ? `→ ${ex.vi}` : ''}</div>
+                          ))}
+                          <button type="button" onClick={() => {
+                            const en = window.prompt('Câu ví dụ tiếng Anh:');
+                            if (en) {
+                              const vi = window.prompt('Nghĩa tiếng Việt (tùy chọn):') || '';
+                              setParsedWords((prev) => prev.map((x, i) => i === idx ? { ...x, examples: [...(x.examples || []), { en, vi, source: 'Sách PDF' }] } : x));
+                            }
+                          }} className="text-indigo-600 font-semibold hover:underline">+ Thêm ví dụ</button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        }
+
+        return (
+          <div className="max-w-5xl mx-auto space-y-5 pb-8">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-soft space-y-5">
+              <div>
+                <h1 className="text-xl sm:text-2xl font-extrabold">Nhập sách PDF & Bóc tách Từ vựng</h1>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Tải lên file PDF, dán văn bản mẫu hoặc nạp trực tiếp từ kho Hackers TOEIC JSON.</p>
+              </div>
+              <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                {[
+                  { id: 'pdf', label: 'Tải lên file PDF' },
+                  { id: 'paste', label: 'Dán văn bản sách' },
+                  { id: 'hackers', label: 'Kho Hackers TOEIC' },
+                ].map((t) => (
+                  <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold ${tab === t.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`}>{t.label}</button>
+                ))}
+              </div>
+
+              {tab !== 'hackers' && (
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase text-slate-500">Bộ phân tích</span>
+                    <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+                      <button type="button" onClick={() => setParserMode('offline')} className={`rounded-lg px-3 py-1 text-xs font-semibold ${parserMode === 'offline' ? 'bg-indigo-600 text-white' : ''}`}>Offline Regex</button>
+                      <button type="button" onClick={() => setParserMode('ai')} className={`rounded-lg px-3 py-1 text-xs font-semibold ${parserMode === 'ai' ? 'bg-indigo-600 text-white' : ''}`}>AI-Assisted</button>
+                    </div>
+                  </div>
+                  {parserMode === 'ai' && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <select value={aiProvider} onChange={(e) => { setAiProvider(e.target.value); setAiModel(e.target.value === 'openai' ? 'gpt-4o-mini' : 'gemini-2.5-flash'); }} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs">
+                        <option value="gemini">Google Gemini</option>
+                        <option value="openai">OpenAI</option>
+                      </select>
+                      <input value={aiModel} onChange={(e) => setAiModel(e.target.value)} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono" />
+                      <input type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="API Key..." className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono" />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {tab === 'pdf' && (
+                <div className="space-y-4">
+                  <div
+                    onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer?.files?.[0]) onPdfPick(e.dataTransfer.files[0]); }}
+                    onClick={() => fileRef.current?.click()}
+                    className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-all ${isDragging ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40' : 'border-slate-300 dark:border-slate-700 hover:border-indigo-400'}`}
+                  >
+                    <SvgIcon name="Upload" className="h-8 w-8 text-indigo-600 mb-2" />
+                    <p className="text-sm font-semibold">Kéo thả hoặc bấm để chọn file PDF sách từ vựng</p>
+                    <input ref={fileRef} type="file" accept=".pdf,application/pdf" onChange={(e) => { onPdfPick(e.target.files?.[0]); e.target.value = ''; }} className="hidden" />
+                  </div>
+                  {file && pdfMeta && (
+                    <div className="rounded-2xl border border-indigo-200 bg-indigo-50/50 dark:bg-indigo-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
+                      <div className="text-sm font-bold">{file.name} ({pdfMeta.numPages} trang)</div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input type="number" min={1} max={pdfMeta.numPages} value={startPage} onChange={(e) => setStartPage(Number(e.target.value))} className="w-20 rounded-lg border px-2 py-1 text-sm font-mono dark:bg-slate-900" />
+                        <span>–</span>
+                        <input type="number" min={1} max={pdfMeta.numPages} value={endPage} onChange={(e) => setEndPage(Number(e.target.value))} className="w-20 rounded-lg border px-2 py-1 text-sm font-mono dark:bg-slate-900" />
+                        <button type="button" onClick={() => runExtract(false)} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Trích xuất</button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {tab === 'paste' && (
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs font-semibold">Dán nội dung sách</span>
+                    <button type="button" onClick={() => setRawText(SAMPLE_PASTE_TEXT)} className="text-xs font-semibold text-indigo-600 hover:underline">Chèn đoạn mẫu (prohibit, comply)</button>
+                  </div>
+                  <textarea rows={7} value={rawText} onChange={(e) => setRawText(e.target.value)} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-sm font-mono" />
+                  <div className="flex justify-end">
+                    <button type="button" onClick={() => { const w = parseVocabOffline(rawText); if (w.length) setParsedWords(w); else setErrorMsg('Không nhận diện được từ theo mẫu.'); }} className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white">Phân tích văn bản</button>
+                  </div>
+                </div>
+              )}
+
+              {tab === 'hackers' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[360px] overflow-y-auto custom-scrollbar">
+                  {(manifest?.days || []).map((d) => {
+                    const isReady = d.status === 'ready';
+                    return (
+                      <div key={d.day} className={`rounded-xl border border-slate-200 dark:border-slate-700 p-3 flex flex-col justify-between gap-2 ${!isReady ? 'opacity-75 bg-slate-50/60 dark:bg-slate-900/40' : ''}`}>
+                        <div>
+                          <div className="flex justify-between text-xs font-bold text-indigo-600">
+                            <span>DAY {String(d.day).padStart(2, '0')}</span>
+                            <span className={isReady ? 'text-emerald-600' : 'text-slate-400'}>{isReady ? 'Sẵn sàng' : `Chưa OCR · Tr.${d.start_page}-${d.end_page}`}</span>
+                          </div>
+                          <div className="font-bold text-sm mt-1">{d.topic}</div>
+                          <div className="text-xs text-slate-500">{d.title}</div>
+                        </div>
+                        {isReady ? (
+                          <button type="button" onClick={async () => { try { const dk = await fetchHackersDayDeck(d.file); onImportHackersDeck(dk); } catch (e) { setErrorMsg(e.message); } }} className="rounded-lg bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">Nạp vào Bộ từ</button>
+                        ) : (
+                          <span className="rounded-lg border border-dashed border-slate-200 dark:border-slate-700 px-3 py-1.5 text-center text-[11px] text-slate-500">Chạy scripts/pdf_to_compact_data.py để tách</span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {progress && <div className="rounded-xl bg-indigo-50 p-3 text-xs font-semibold text-indigo-700">{progress}</div>}
+              {scannedWarning && (
+                <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900 space-y-2">
+                  <p className="font-bold">PDF dạng ảnh scan (Trang {scannedWarning.startPage}–{scannedWarning.endPage} không có chữ nhúng).</p>
+                  <button type="button" onClick={() => { setParserMode('ai'); runExtract(true); }} className="rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white">Quét bằng AI Vision (cần API Key)</button>
+                </div>
+              )}
+              {errorMsg && <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">{errorMsg}</div>}
+            </div>
+          </div>
+        );
+      }
+
+      /* =========================================================
+       * 12.5 MIX DECKS MODAL (TRỘN NHIỀU BỘ TỪ)
+       * ========================================================= */
+      function MixDecksModal({ isOpen, decks = [], onClose, onCreateMixedDeck }) {
+        const [selectedIds, setSelectedIds] = useState(() => decks.slice(0, 3).map((d) => d.id));
+        const [statusFilter, setStatusFilter] = useState('all');
+        const [limitMode, setLimitMode] = useState('all');
+        const [customLimit, setCustomLimit] = useState(25);
+        const [deduplicate, setDeduplicate] = useState(true);
+        const [deckName, setDeckName] = useState('Bộ từ trộn ngẫu nhiên');
+        const [targetView, setTargetView] = useState('flashcard');
+
+        useEffect(() => {
+          if (isOpen) {
+            setSelectedIds((prev) => {
+              const valid = prev.filter((id) => decks.some((d) => d.id === id));
+              return valid.length > 0 ? valid : decks.slice(0, 3).map((d) => d.id);
+            });
+          }
+        }, [isOpen, decks]);
+
+        const candidateWords = useMemo(() => {
+          const chosen = decks.filter((d) => selectedIds.includes(d.id));
+          let pool = [];
+          for (const dk of chosen) {
+            for (const w of dk.words || []) {
+              if (statusFilter === 'not-mastered' && w.status === 'mastered') continue;
+              if (statusFilter === 'unlearned' && w.status !== 'unlearned') continue;
+              pool.push({ ...w, id: `${dk.id}-${w.id}-${Math.random().toString(36).slice(2, 6)}` });
+            }
+          }
+          if (deduplicate) {
+            const seen = new Set();
+            pool = pool.filter((w) => {
+              const k = String(w.word || '').toLowerCase().trim();
+              if (!k || seen.has(k)) return false;
+              seen.add(k);
+              return true;
+            });
+          }
+          return pool;
+        }, [decks, selectedIds, statusFilter, deduplicate]);
+
+        if (!isOpen) return null;
+
+        const resolvedLimit = limitMode === 'all' ? candidateWords.length : limitMode === 'custom' ? Math.max(1, Number(customLimit) || 1) : Number(limitMode);
+        const finalCount = Math.min(candidateWords.length, resolvedLimit);
+
+        const handleMix = () => {
+          if (!finalCount) return;
+          const copy = [...candidateWords];
+          for (let i = copy.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+          const picked = copy.slice(0, finalCount);
+          const names = decks.filter((d) => selectedIds.includes(d.id)).map((d) => d.name).slice(0, 3).join(' + ');
+          onCreateMixedDeck({ name: deckName.trim() || `Trộn từ (${finalCount} từ)`, description: `Trộn ngẫu nhiên ${finalCount} từ từ: ${names}`, words: picked, targetView });
+          onClose();
+        };
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+            <div className="w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card overflow-hidden flex flex-col max-h-[90dvh]">
+              <div className="shrink-0 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white"><SvgIcon name="Shuffle" className="h-[18px] w-[18px]" /></div>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-extrabold">Trộn từ từ nhiều bộ (Mix Decks)</h3>
+                    <p className="text-xs text-slate-500">Chọn các bộ từ để xáo trộn ngẫu nhiên thành phiên ôn tập tổng hợp</p>
+                  </div>
+                </div>
+                <button type="button" onClick={onClose} className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><SvgIcon name="X" className="h-5 w-5" /></button>
+              </div>
+              <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 space-y-5">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase text-slate-500">1. Chọn bộ từ ({selectedIds.length}/{decks.length})</span>
+                    <div className="flex items-center gap-2 text-xs font-semibold">
+                      <button type="button" onClick={() => setSelectedIds(decks.map((d) => d.id))} className="text-indigo-600 hover:underline">Chọn tất cả</button>
+                      <span className="text-slate-300">|</span>
+                      <button type="button" onClick={() => setSelectedIds([])} className="text-slate-500 hover:underline">Bỏ chọn</button>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto custom-scrollbar pr-1">
+                    {decks.map((dk) => {
+                      const checked = selectedIds.includes(dk.id);
+                      return (
+                        <button key={dk.id} type="button" onClick={() => setSelectedIds((p) => p.includes(dk.id) ? p.filter((x) => x !== dk.id) : [...p, dk.id])} className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left ${checked ? 'border-indigo-500 bg-indigo-50/80 dark:bg-indigo-950/50' : 'border-slate-200 dark:border-slate-800'}`}>
+                          <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${checked ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>{checked && <SvgIcon name="Check" className="h-3.5 w-3.5" />}</span>
+                          <div className="min-w-0 flex-1"><div className="text-xs sm:text-sm font-semibold truncate">{dk.name}</div><div className="text-[11px] text-slate-500">{dk.words.length} từ</div></div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-bold uppercase text-slate-500">2. Lọc trạng thái</label>
+                    <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm">
+                      <option value="all">Tất cả từ</option>
+                      <option value="not-mastered">Chỉ từ Chưa thuộc & Đang nhớ</option>
+                      <option value="unlearned">Chỉ từ Chưa thuộc</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-bold uppercase text-slate-500">3. Số lượng từ</label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[{ id: 'all', l: `Tất cả (${candidateWords.length})` }, { id: '20', l: '20' }, { id: '30', l: '30' }, { id: '50', l: '50' }, { id: 'custom', l: 'Tùy chỉnh' }].map((o) => (
+                        <button key={o.id} type="button" onClick={() => setLimitMode(o.id)} className={`rounded-xl border px-2.5 py-1.5 text-xs font-semibold ${limitMode === o.id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 dark:border-slate-700'}`}>{o.l}</button>
+                      ))}
+                    </div>
+                    {limitMode === 'custom' && <input type="number" min={1} max={Math.max(1, candidateWords.length)} value={customLimit} onChange={(e) => setCustomLimit(Number(e.target.value))} className="mt-1.5 w-32 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-sm font-mono" />}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-bold uppercase text-slate-500">4. Tên bộ từ trộn</label>
+                    <input type="text" value={deckName} onChange={(e) => setDeckName(e.target.value)} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm font-semibold" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-bold uppercase text-slate-500">5. Mở chế độ luyện</label>
+                    <select value={targetView} onChange={(e) => setTargetView(e.target.value)} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm">
+                      <option value="flashcard">Flashcard (Thẻ 2 mặt)</option>
+                      <option value="typing">Luyện gõ (Anh ↔ Việt)</option>
+                      <option value="listening">Luyện nghe (Dictation & Trắc nghiệm)</option>
+                    </select>
+                  </div>
+                </div>
+                <label className="flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
+                  <input type="checkbox" checked={deduplicate} onChange={(e) => setDeduplicate(e.target.checked)} className="rounded border-slate-300 text-indigo-600" />
+                  <span>Loại bỏ từ trùng lặp giữa các bộ từ</span>
+                </label>
+              </div>
+              <div className="shrink-0 flex items-center justify-between border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 px-5 py-3.5">
+                <span className="text-xs sm:text-sm">Sẽ trộn ngẫu nhiên <strong className="text-indigo-600">{finalCount}</strong> từ</span>
+                <div className="flex gap-2">
+                  <button type="button" onClick={onClose} className="rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs sm:text-sm font-semibold">Hủy</button>
+                  <button type="button" disabled={!finalCount} onClick={handleMix} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white disabled:opacity-45"><SvgIcon name="Shuffle" className="h-4 w-4" />Trộn từ & Học ngay</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      /* =========================================================
+       * 13. MAIN APP
+       * ========================================================= */
+      function App() {
+        const [decks, setDecks] = useState(() => loadDecks());
+        const [activeDeckId, setActiveDeckId] = useState(() => loadActiveDeckId(decks));
+        const [settings, setSettings] = useState(() => loadSettings());
+        const [activeView, setActiveView] = useState('flashcard');
+        const [mobileOpen, setMobileOpen] = useState(false);
+        const [mixModalOpen, setMixModalOpen] = useState(false);
+        const [toast, setToast] = useState(null);
+        const jsonInputRef = useRef(null);
+
+        useEffect(() => {
+          document.documentElement.classList.toggle('dark', settings.theme === 'dark');
+          saveSettings(settings);
+        }, [settings]);
+        useEffect(() => { saveDecks(decks); }, [decks]);
+        useEffect(() => { if (activeDeckId) saveActiveDeckId(activeDeckId); }, [activeDeckId]);
+        useEffect(() => { if (decks.length && !decks.some((d) => d.id === activeDeckId)) setActiveDeckId(decks[0].id); }, [decks, activeDeckId]);
+        useEffect(() => {
+          syncReadyHackersDecks(decks).then(({ addedDecks }) => {
+            if (!addedDecks.length) return;
+            setDecks((prev) => {
+              const ids = new Set(prev.map((d) => d.id));
+              return [...prev, ...addedDecks.filter((d) => !ids.has(d.id))];
+            });
+          });
+        }, []);
+        useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 3500); return () => clearTimeout(t); }, [toast]);
+
+        const activeDeck = useMemo(() => decks.find((d) => d.id === activeDeckId) || decks[0], [decks, activeDeckId]);
+        const words = activeDeck?.words || [];
+
+        const updateStatus = useCallback((deckId, wordId, status) => {
+          setDecks((prev) => prev.map((d) => d.id !== deckId ? d : { ...d, words: d.words.map((w) => w.id === wordId ? { ...w, status } : w) }));
+        }, []);
+
+        const navItems = [
+          { id: 'flashcard', label: 'Flashcard', icon: 'Layers', desc: 'Thẻ ghi nhớ 2 mặt' },
+          { id: 'typing', label: 'Luyện gõ', icon: 'Keyboard', desc: 'Anh ↔ Việt thông minh' },
+          { id: 'listening', label: 'Luyện nghe', icon: 'Headphones', desc: 'Dictation & Trắc nghiệm' },
+          { id: 'import', label: 'Nhập PDF & Tạo bộ từ', icon: 'FileUp', desc: 'Trích xuất từ sách PDF' },
+        ];
+
+        return (
+          <div className="flex h-dvh w-full overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+            {mobileOpen && <div className="fixed inset-0 z-30 bg-slate-900/50 lg:hidden" onClick={() => setMobileOpen(false)} />}
+
+            <aside className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-transform lg:static lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-4 py-3.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white"><SvgIcon name="BookOpen" className="h-5 w-5" /></div>
+                  <div>
+                    <div className="text-sm font-extrabold">LexiBook PDF</div>
+                    <div className="text-[11px] text-slate-500">Học từ vựng từ sách PDF</div>
+                  </div>
+                </div>
+                <button type="button" onClick={() => setMobileOpen(false)} className="lg:hidden p-1"><SvgIcon name="X" className="h-5 w-5" /></button>
+              </div>
+
+              <nav className="p-3 space-y-1">
+                {navItems.map((it) => (
+                  <button key={it.id} type="button" onClick={() => { setActiveView(it.id); setMobileOpen(false); }} className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left ${activeView === it.id ? 'bg-indigo-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                    <SvgIcon name={it.icon} className="h-[18px] w-[18px] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold truncate">{it.label}</div>
+                      <div className={`text-[11px] truncate ${activeView === it.id ? 'text-indigo-100' : 'text-slate-500'}`}>{it.desc}</div>
+                    </div>
+                  </button>
+                ))}
+              </nav>
+
+              <div className="flex-1 min-h-0 flex flex-col border-t border-slate-200 dark:border-slate-800 px-3 pt-3">
+                <div className="flex items-center justify-between px-2 pb-2 gap-1">
+                  <span className="text-[11px] font-bold uppercase text-slate-400">Bộ từ ({decks.length})</span>
+                  <div className="flex items-center gap-1">
+                    <button type="button" onClick={() => setMixModalOpen(true)} className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 px-2 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100">
+                      <SvgIcon name="Shuffle" className="h-3.5 w-3.5" />Trộn từ
+                    </button>
+                    <button type="button" onClick={() => {
+                      const n = window.prompt('Tên bộ từ mới:', 'Bộ từ mới');
+                      if (n && n.trim()) {
+                        const d = normalizeDeck({ name: n.trim(), words: [] });
+                        setDecks((p) => [d, ...p]); setActiveDeckId(d.id); setActiveView('import');
+                      }
+                    }} className="rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">+ Mới</button>
+                  </div>
+                </div>
+                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-1.5 pb-3">
+                  {decks.map((d) => {
+                    const m = d.words.filter((w) => w.status === 'mastered').length;
+                    const pct = d.words.length ? Math.round((m / d.words.length) * 100) : 0;
+                    return (
+                      <div key={d.id} onClick={() => { setActiveDeckId(d.id); setMobileOpen(false); }} className={`rounded-xl border p-2.5 cursor-pointer ${d.id === activeDeckId ? 'border-indigo-300 bg-indigo-50/70 dark:border-indigo-700 dark:bg-indigo-950/40' : 'border-slate-200/80 dark:border-slate-800'}`}>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="text-xs sm:text-sm font-semibold truncate">{d.name}</div>
+                            <div className="text-[11px] text-slate-500">{d.words.length} từ · Đã thuộc {m}/{d.words.length}</div>
+                          </div>
+                          <div className="flex items-center gap-0.5 shrink-0">
+                            <button type="button" onClick={(e) => { e.stopPropagation(); triggerJsonDownload(`${d.name.toLowerCase().replace(/[^a-z0-9]+/gi, '-') || 'deck'}.json`, d); setToast(`Đã xuất "${d.name}".`); }} title="Xuất JSON bộ từ này" className="rounded p-1 text-slate-400 hover:text-indigo-600"><SvgIcon name="Download" className="h-3.5 w-3.5" /></button>
+                            {decks.length > 1 && (
+                              <button type="button" onClick={(e) => { e.stopPropagation(); if (window.confirm(`Xóa bộ từ "${d.name}"?`)) setDecks((p) => p.filter((x) => x.id !== d.id)); }} title="Xóa bộ từ" className="rounded p-1 text-slate-400 hover:text-rose-600"><SvgIcon name="Trash2" className="h-3.5 w-3.5" /></button>
+                            )}
+                          </div>
+                        </div>
+                        <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div className="h-full bg-emerald-500" style={{ width: `${pct}%` }} /></div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="border-t border-slate-200 dark:border-slate-800 p-3 grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => { triggerJsonDownload('lexibook-backup.json', { version: 1, decks }); setToast('Đã xuất JSON.'); }} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 py-2 text-xs font-semibold"><SvgIcon name="Download" className="h-3.5 w-3.5" />Xuất JSON</button>
+                <button type="button" onClick={() => jsonInputRef.current?.click()} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 py-2 text-xs font-semibold"><SvgIcon name="Upload" className="h-3.5 w-3.5" />Nhập JSON</button>
+                <input ref={jsonInputRef} type="file" accept=".json,.jsonl" className="hidden" onChange={async (e) => {
+                  const f = e.target.files?.[0];
+                  if (f) {
+                    try {
+                      const imported = parseImportedVocabText(await f.text(), f.name);
+                      setDecks((p) => { const m = new Map(p.map((x) => [x.id, x])); imported.forEach((x) => m.set(x.id, x)); return Array.from(m.values()); });
+                      if (imported[0]) setActiveDeckId(imported[0].id);
+                      setToast(`Đã nhập ${imported.length} bộ từ.`);
+                    } catch (err) { setToast(err.message); }
+                  }
+                  e.target.value = '';
+                }} />
+              </div>
+            </aside>
+
+            <div className="flex flex-1 min-w-0 flex-col overflow-hidden">
+              <header className="shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 px-3.5 py-2.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                  <button type="button" onClick={() => setMobileOpen(true)} className="lg:hidden rounded-xl border border-slate-200 dark:border-slate-700 p-2"><SvgIcon name="Menu" className="h-5 w-5" /></button>
+                  <select value={activeDeck?.id || ''} onChange={(e) => setActiveDeckId(e.target.value)} className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-semibold">
+                    {decks.map((d) => <option key={d.id} value={d.id}>{d.name} ({d.words.length} từ)</option>)}
+                  </select>
+                  <div className="hidden xl:flex items-center gap-1.5 text-xs">
+                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1">Chưa thuộc: <strong>{words.filter((w) => w.status === 'unlearned').length}</strong></span>
+                    <span className="rounded-full bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 text-amber-700 dark:text-amber-300">Đang nhớ: <strong>{words.filter((w) => w.status === 'learning').length}</strong></span>
+                    <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 text-emerald-700 dark:text-emerald-300">Đã thuộc: <strong>{words.filter((w) => w.status === 'mastered').length}</strong></span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5">
+                    {['en-US', 'en-GB'].map((code) => (
+                      <button key={code} type="button" onClick={() => setSettings((p) => ({ ...p, accent: code }))} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${settings.accent === code ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-sm' : 'text-slate-500'}`}>{code === 'en-US' ? 'US' : 'UK'}</button>
+                    ))}
+                  </div>
+                  <button type="button" onClick={() => setSettings((p) => ({ ...p, theme: p.theme === 'dark' ? 'light' : 'dark' }))} className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                    <SvgIcon name={settings.theme === 'dark' ? 'Sun' : 'Moon'} className="h-[18px] w-[18px]" />
+                  </button>
+                </div>
+              </header>
+
+              <main className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3 sm:p-5">
+                {activeView === 'flashcard' && <FlashcardView deck={activeDeck} accent={settings.accent} rate={settings.rate} onUpdateWordStatus={updateStatus} onGoToImport={() => setActiveView('import')} />}
+                {activeView === 'typing' && <TypingPracticeView deck={activeDeck} accent={settings.accent} rate={settings.rate} onUpdateWordStatus={updateStatus} onGoToImport={() => setActiveView('import')} />}
+                {activeView === 'listening' && <ListeningView deck={activeDeck} accent={settings.accent} onChangeAccent={(a) => setSettings((p) => ({ ...p, accent: a }))} rate={settings.rate} onChangeRate={(r) => setSettings((p) => ({ ...p, rate: r }))} onUpdateWordStatus={updateStatus} onGoToImport={() => setActiveView('import')} />}
+                {activeView === 'import' && <PdfUploader decks={decks} onSaveDeck={({ mode, deckName, targetDeckId, words: ws }) => {
+                  if (mode === 'merge' && targetDeckId) {
+                    setDecks((p) => p.map((dk) => {
+                      if (dk.id !== targetDeckId) return dk;
+                      const seen = new Set(dk.words.map((x) => x.word.toLowerCase()));
+                      return { ...dk, words: [...dk.words, ...ws.filter((x) => !seen.has(x.word.toLowerCase()))] };
+                    }));
+                    setActiveDeckId(targetDeckId);
+                    setToast(`Đã gộp thêm từ vào bộ từ.`);
+                  } else {
+                    const d = normalizeDeck({ name: deckName, words: ws, source: 'PDF Import' });
+                    setDecks((p) => [d, ...p]); setActiveDeckId(d.id); setToast(`Đã lưu ${ws.length} từ.`);
+                  }
+                }} onImportHackersDeck={(dk) => { setDecks((p) => p.some((x) => x.id === dk.id) ? p.map((x) => x.id === dk.id ? dk : x) : [dk, ...p]); setActiveDeckId(dk.id); setToast(`Đã nạp ${dk.name}.`); }} onSwitchToPractice={() => setActiveView('flashcard')} />}
+              </main>
+            </div>
+
+            {mixModalOpen && (
+              <MixDecksModal
+                isOpen={mixModalOpen}
+                decks={decks}
+                onClose={() => setMixModalOpen(false)}
+                onCreateMixedDeck={({ name, description, words: mixedWords, targetView }) => {
+                  const mixedDeck = normalizeDeck({
+                    id: `deck-mixed-${Date.now().toString(36)}`,
+                    name,
+                    description,
+                    source: 'Trộn nhiều bộ từ',
+                    words: mixedWords,
+                  });
+                  setDecks((p) => [mixedDeck, ...p]);
+                  setActiveDeckId(mixedDeck.id);
+                  setActiveView(targetView || 'flashcard');
+                  setToast(`Đã trộn ${mixedDeck.words.length} từ vào "${mixedDeck.name}".`);
+                }}
+              />
+            )}
+
+            {toast && (
+              <div className="fixed bottom-5 right-5 z-50 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-card">{toast}</div>
+            )}
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
